@@ -2,7 +2,7 @@
 
 Plateforme de contrôle qualité visuel pour une usine de cartes électroniques : un opérateur envoie la
 photo d'un composant, un expert la déclare **OK** ou **KO**, un rapport PDF est produit par lot.
-Projet du bloc BC3. Le rapport se trouve dans [`docs/rapport/`](docs/rapport/) (`.docx` et `.pdf`).
+Projet du bloc BC3.
 
 ```
 backend/  worker/  frontend/   code + Dockerfiles (FastAPI, worker RabbitMQ, React)
@@ -19,7 +19,7 @@ Ports libres : 80, 443, 5001, 8000, 8088.
 ## En local avec docker compose
 
 ```bash
-./scripts/gen-env.sh                     # génère .env (secrets aléatoires, non versionné)
+./scripts/gen-env.sh                     # génère .env
 docker compose up -d --build --wait      # http://localhost:8088
 ```
 
