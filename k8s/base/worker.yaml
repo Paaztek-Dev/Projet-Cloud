@@ -1,0 +1,57 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker
+  labels: { app.kubernetes.io/name: worker, app.kubernetes.io/part-of: pcb-inspect }
+spec:
+  replicas: 1
+  revisionHistoryLimit: 5
+  selector:
+    matchLabels: { app.kubernetes.io/name: worker }
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: { maxSurge: 1, maxUnavailable: 0 }
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: worker
+        app.kubernetes.io/part-of: pcb-inspect
+        pcb-inspect/access-db: "true"
+        pcb-inspect/access-mq: "true"
+        pcb-inspect/access-s3: "true"
+    spec:
+      serviceAccountName: pcb-app
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: worker
+          image: pcb-inspect/worker
+          ports: [{ name: metrics, containerPort: 9100 }]
+          envFrom:
+            - configMapRef: { name: pcb-config }
+            - secretRef: { name: worker-secrets }
+          livenessProbe:
+            httpGet: { path: /, port: metrics }
+            initialDelaySeconds: 10
+            periodSeconds: 20
+          resources:
+            requests: { cpu: 20m, memory: 96Mi }   # max mesuré 15m / 82 Mi
+            limits: { memory: 384Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: ["ALL"] }
+          volumeMounts: [{ name: tmp, mountPath: /tmp }]
+      volumes: [{ name: tmp, emptyDir: {} }]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: worker-metrics
+  labels: { app.kubernetes.io/name: worker }
+spec:
+  selector: { app.kubernetes.io/name: worker }
+  ports: [{ name: metrics, port: 9100, targetPort: metrics }]

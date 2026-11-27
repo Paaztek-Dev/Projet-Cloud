@@ -1,0 +1,29 @@
+
+=== 1) Suppression d'un pod back-end
+suppression de pod/backend-5d6b76b59d-pwdzn
+pod "backend-5d6b76b59d-pwdzn" deleted from pcb-prod namespace
+NAME                       READY   STATUS        RESTARTS   AGE
+backend-5d6b76b59d-pwdzn   1/1     Terminating   0          20s
+backend-5d6b76b59d-vwc72   0/1     Running       0          3s
+backend-5d6b76b59d-z4kxg   1/1     Running       0          27s
+requêtes OK=356  échecs=0  disponibilité=100.00 %
+
+=== 2) Suppression du pod PostgreSQL (persistance des données)
+inspections en base avant : 8
+pod "postgres-0" deleted from pcb-prod namespace
+pod/postgres-0 condition met
+inspections en base après redémarrage : 8
+✔ aucune donnée perdue (PersistentVolume)
+
+=== 3) Rolling update du back-end sous trafic
+deployment.apps/backend restarted
+Waiting for deployment "backend" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "backend" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "backend" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "backend" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "backend" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "backend" rollout to finish: 1 old replicas are pending termination...
+deployment "backend" successfully rolled out
+requêtes OK=537  échecs=0  disponibilité=100.00 %
+
+Résultats dans /home/eliott/Hexagone/RNCP/BLOC3/pcb-inspect/docs/preuves/resilience-*.log

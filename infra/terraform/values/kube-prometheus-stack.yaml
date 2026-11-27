@@ -1,0 +1,93 @@
+# Prometheus + Alertmanager + Grafana + node-exporter + kube-state-metrics
+fullnameOverride: kps
+
+# Composants du plan de contrôle non exposés par kind : désactivés pour éviter de fausses alertes
+kubeEtcd: { enabled: false }
+kubeScheduler: { enabled: false }
+kubeControllerManager: { enabled: false }
+kubeProxy: { enabled: false }
+
+prometheus:
+  ingress:
+    enabled: true
+    ingressClassName: traefik
+    annotations: { cert-manager.io/cluster-issuer: pcb-local-ca }
+    hosts: [prometheus.pcb.localhost]
+    tls: [{ secretName: prometheus-tls, hosts: [prometheus.pcb.localhost] }]
+  prometheusSpec:
+    # Découverte des ServiceMonitor / PrometheusRule de tous les namespaces
+    serviceMonitorSelectorNilUsesHelmValues: false
+    podMonitorSelectorNilUsesHelmValues: false
+    ruleSelectorNilUsesHelmValues: false
+    scrapeInterval: 15s
+    retention: 7d
+    retentionSize: 4GB
+    # Ajusté sur mesure : 15m CPU max, 580 Mi de mémoire (la request initiale de 512 Mi était trop basse)
+    resources:
+      requests: { cpu: 50m, memory: 768Mi }
+      limits: { memory: 2Gi }
+    storageSpec:
+      volumeClaimTemplate:
+        spec:
+          accessModes: [ReadWriteOnce]
+          resources: { requests: { storage: 5Gi } }
+
+alertmanager:
+  ingress:
+    enabled: true
+    ingressClassName: traefik
+    annotations: { cert-manager.io/cluster-issuer: pcb-local-ca }
+    hosts: [alertmanager.pcb.localhost]
+    tls: [{ secretName: alertmanager-tls, hosts: [alertmanager.pcb.localhost] }]
+  alertmanagerSpec:
+    resources:
+      requests: { cpu: 10m, memory: 32Mi }
+
+grafana:
+  ingress:
+    enabled: true
+    ingressClassName: traefik
+    annotations: { cert-manager.io/cluster-issuer: pcb-local-ca }
+    hosts: [grafana.pcb.localhost]
+    tls: [{ secretName: grafana-tls, hosts: [grafana.pcb.localhost] }]
+  # Mot de passe admin fourni par Terraform (Secret), pas de valeur par défaut
+  admin:
+    existingSecret: grafana-admin
+    userKey: admin-user
+    passwordKey: admin-password
+  grafana.ini:
+    server:
+      root_url: https://grafana.pcb.localhost
+    users:
+      allow_sign_up: false
+    auth.anonymous:
+      enabled: false
+  sidecar:
+    resources:
+      requests: { cpu: 5m, memory: 96Mi }
+    dashboards:
+      enabled: true
+      searchNamespace: ALL
+      label: grafana_dashboard
+      folderAnnotation: grafana_folder
+      provider:
+        foldersFromFilesStructure: true
+  additionalDataSources:
+    - name: Loki
+      type: loki
+      uid: loki
+      url: http://loki.monitoring.svc:3100
+      access: proxy
+  # Grafana : 318 Mi mesurés (request initiale 128 Mi) ; sidecars ~80 Mi chacun sans request
+  resources:
+    requests: { cpu: 20m, memory: 320Mi }
+
+prometheus-node-exporter:
+  resources:
+    requests: { cpu: 10m, memory: 32Mi }
+kube-state-metrics:
+  resources:
+    requests: { cpu: 10m, memory: 64Mi }
+prometheusOperator:
+  resources:
+    requests: { cpu: 50m, memory: 64Mi }

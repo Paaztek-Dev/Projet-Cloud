@@ -1,0 +1,37 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: pcb-prod
+resources:
+  - ../../base
+labels:
+  - pairs: { pcb-inspect/environment: prod }
+    includeSelectors: false
+# Les tags d'images sont remplacés par la CI/CD (SHA du commit déployé)
+images:
+  - name: pcb-inspect/backend
+    newName: localhost:5001/pcb-inspect/backend
+    newTag: latest
+  - name: pcb-inspect/worker
+    newName: localhost:5001/pcb-inspect/worker
+    newTag: latest
+  - name: pcb-inspect/frontend
+    newName: localhost:5001/pcb-inspect/frontend
+    newTag: latest
+patches:
+  - target: { kind: ConfigMap, name: pcb-config }
+    patch: |-
+      - { op: replace, path: /data/APP_ENV, value: prod }
+  - target: { kind: Ingress, name: pcb-inspect }
+    patch: |-
+      - { op: replace, path: /spec/tls/0/hosts/0, value: pcb.localhost }
+      - { op: replace, path: /spec/rules/0/host, value: pcb.localhost }
+  - target: { kind: HorizontalPodAutoscaler, name: backend }
+    patch: |-
+      - { op: replace, path: /spec/minReplicas, value: 2 }
+      - { op: replace, path: /spec/maxReplicas, value: 6 }
+  - target: { kind: Deployment, name: frontend }
+    patch: |-
+      - { op: replace, path: /spec/replicas, value: 2 }
+  - target: { kind: CronJob, name: postgres-backup }
+    patch: |-
+      - { op: replace, path: /spec/schedule, value: "0 2 * * *" }

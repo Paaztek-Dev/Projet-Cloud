@@ -1,0 +1,85 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: pcb-inspect-slo
+spec:
+  groups:
+    # ------------------------------------------------------------------
+    # SLI (indicateurs) calculés par namespace (= environnement)
+    #  - Disponibilité : part des requêtes API sans erreur serveur (5xx)
+    #  - Latence       : part des requêtes API servies en moins de 250 ms
+    # SLO (objectifs) sur 30 jours glissants : disponibilité 99,5 %, latence 95 %
+    # ------------------------------------------------------------------
+    - name: pcb-inspect.sli
+      interval: 30s
+      rules:
+        {{- range $w := list "5m" "1h" "6h" "30d" }}
+        - record: pcb:api_requests:rate{{ $w }}
+          expr: sum by (namespace) (rate(http_requests_total{job="backend"}[{{ $w }}]))
+        # « or ... * 0 » : vaut 0 tant qu'aucune erreur 5xx n'a jamais été émise (série absente)
+        - record: pcb:api_errors:rate{{ $w }}
+          expr: |
+            sum by (namespace) (rate(http_requests_total{job="backend", status="5xx"}[{{ $w }}]))
+            or
+            sum by (namespace) (rate(http_requests_total{job="backend"}[{{ $w }}])) * 0
+        - record: pcb:api_availability:ratio{{ $w }}
+          expr: 1 - (pcb:api_errors:rate{{ $w }} / pcb:api_requests:rate{{ $w }})
+        - record: pcb:api_latency_under_250ms:ratio{{ $w }}
+          expr: |
+            sum by (namespace) (rate(http_request_duration_highr_seconds_bucket{job="backend", le="0.25"}[{{ $w }}]))
+            /
+            sum by (namespace) (rate(http_request_duration_highr_seconds_count{job="backend"}[{{ $w }}]))
+        {{- end }}
+        - record: pcb:api_latency_seconds:p95_5m
+          expr: histogram_quantile(0.95, sum by (namespace, le) (rate(http_request_duration_highr_seconds_bucket{job="backend"}[5m])))
+        # Budget d'erreur restant sur 30 jours (1 = intact, 0 = consommé)
+        - record: pcb:api_error_budget:remaining30d
+          expr: 1 - ((1 - pcb:api_availability:ratio30d) / (1 - 0.995))
+
+    - name: pcb-inspect.alerts
+      rules:
+        # Consommation rapide du budget d'erreur (méthode « multi-window burn rate », Google SRE) :
+        # au rythme actuel, 2 % du budget mensuel est consommé en 1 heure.
+        - alert: PCBApiErrorBudgetBurn
+          expr: |
+            (1 - pcb:api_availability:ratio5m) > (14.4 * 0.005)
+            and
+            (1 - pcb:api_availability:ratio1h) > (14.4 * 0.005)
+          for: 2m
+          labels: { severity: critical }
+          annotations:
+            summary: "API {{`{{ $labels.namespace }}`}} : taux d'erreurs 5xx élevé"
+            description: "Le budget d'erreur du SLO de disponibilité (99,5 %) est consommé 14x trop vite."
+        - alert: PCBApiLatencySLO
+          expr: pcb:api_latency_under_250ms:ratio5m < 0.95 and pcb:api_requests:rate5m > 0.1
+          for: 10m
+          labels: { severity: warning }
+          annotations:
+            summary: "API {{`{{ $labels.namespace }}`}} : moins de 95 % des requêtes sous 250 ms"
+        - alert: PCBApiUnavailable
+          expr: sum by (namespace) (kube_deployment_status_replicas_available{deployment="backend", namespace=~"pcb-.*"}) == 0
+          for: 1m
+          labels: { severity: critical }
+          annotations:
+            summary: "API {{`{{ $labels.namespace }}`}} : aucun pod disponible"
+        - alert: PCBWorkerTaskFailures
+          expr: sum by (namespace, task) (increase(pcb_worker_tasks_total{result="error"}[10m])) > 0
+          labels: { severity: warning }
+          annotations:
+            summary: "Worker {{`{{ $labels.namespace }}`}} : échecs sur la tâche {{`{{ $labels.task }}`}}"
+        - alert: PCBQueueBacklog
+          expr: sum by (namespace) (rabbitmq_queue_messages_ready) > 50
+          for: 5m
+          labels: { severity: warning }
+          annotations:
+            summary: "File de tâches {{`{{ $labels.namespace }}`}} : plus de 50 messages en attente depuis 5 min"
+        - alert: PCBAuthBruteForce
+          expr: sum by (namespace) (increase(pcb_auth_failures_total{reason="bad_credentials"}[5m])) > 10
+          labels: { severity: warning, category: security }
+          annotations:
+            summary: "{{`{{ $labels.namespace }}`}} : plus de 10 échecs de connexion en 5 min (force brute ?)"
+        - alert: PCBBackupTooOld
+          expr: time() - kube_cronjob_status_last_successful_time{cronjob="postgres-backup", namespace="pcb-prod"} > 26 * 3600
+          labels: { severity: warning }
+          annotations:
+            summary: "Aucune sauvegarde PostgreSQL réussie en production depuis plus de 26 h"

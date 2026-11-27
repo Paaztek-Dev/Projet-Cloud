@@ -1,0 +1,22 @@
+# Valeurs par défaut ; les secrets et tailles sont fournis par Terraform (environments.tf)
+environment: dev
+images:
+  postgres: postgres:17-alpine
+  rabbitmq: rabbitmq:4.2-management-alpine
+  garage: dxflrs/garage:v2.6.0
+  python: python:3.14-alpine
+# Requests ajustées sur la consommation mesurée (FinOps, voir docs/finops/consommation-mesuree.txt)
+postgres:
+  storage: 1Gi
+  resources: { requests: { cpu: 100m, memory: 128Mi }, limits: { memory: 512Mi } }   # max mesuré 80 Mi
+rabbitmq:
+  storage: 1Gi
+  resources: { requests: { cpu: 50m, memory: 256Mi }, limits: { memory: 512Mi } }    # max mesuré 230 Mi
+garage:
+  storage: 2Gi
+  capacityBytes: 2000000000
+  resources: { requests: { cpu: 10m, memory: 32Mi }, limits: { memory: 256Mi } }     # max mesuré 2m / 13 Mi
+quota:
+  cpu: "4"
+  memory: 6Gi
+secrets: {}   # postgresPassword, rabbitmqPassword, jwtSecret, sseKey, garageRpcSecret, garageAdminToken, keys.*, bootstrapAdmin*

@@ -1,0 +1,7 @@
+# Version « naïve » (référence de mesure FinOps, NON utilisée en production) :
+# image complète, une seule étape, outils de build et cache pip conservés, exécution en root.
+FROM python:3.14
+WORKDIR /app
+COPY . .
+RUN pip install -r requirements.txt
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]

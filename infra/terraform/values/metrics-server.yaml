@@ -1,0 +1,6 @@
+# kind : les certificats des kubelets sont auto-signés
+args:
+  - --kubelet-insecure-tls
+  - --metric-resolution=15s
+resources:
+  requests: { cpu: 20m, memory: 64Mi }

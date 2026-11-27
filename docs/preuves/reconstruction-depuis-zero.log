@@ -1,0 +1,22 @@
+== destroy 21:32:35
+
+Destroy complete! Resources: 53 destroyed.
+== apply depuis zéro 21:33:38
+Apply complete! Resources: 53 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+bootstrap_admin_passwords = <sensitive>
+durée apply : 129 s
+== pipeline 21:35:47
+pipeline EXIT=0
+[ci-cd/Tests unitaires et d'API                             ] 🏁  Job succeeded
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ] 🏁  Job succeeded
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ] 🏁  Job succeeded
+[ci-cd/Build, scan de sécurité et publication des images-1                   ] 🏁  Job succeeded
+[ci-cd/Build, scan de sécurité et publication des images-3                   ] 🏁  Job succeeded
+[ci-cd/Build, scan de sécurité et publication des images-2                   ] 🏁  Job succeeded
+[ci-cd/Déploiement dev + test de bout en bout                                ] 🏁  Job succeeded
+[ci-cd/Déploiement prod                                                      ] 🏁  Job succeeded
+[ci-cd/Déploiement dev + test de bout en bout                                ]   | Parcours complet validé.
+== fin 21:36:37

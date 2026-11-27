@@ -1,0 +1,25 @@
+# Point d'entrée HTTPS unique : /api -> back-end, le reste -> front-end.
+# Certificat TLS émis automatiquement par cert-manager (CA locale).
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: pcb-inspect
+  annotations:
+    cert-manager.io/cluster-issuer: pcb-local-ca
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+    traefik.ingress.kubernetes.io/router.tls: "true"
+spec:
+  ingressClassName: traefik
+  tls:
+    - hosts: [HOST_PLACEHOLDER]
+      secretName: pcb-inspect-tls
+  rules:
+    - host: HOST_PLACEHOLDER
+      http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend: { service: { name: backend, port: { name: http } } }
+          - path: /
+            pathType: Prefix
+            backend: { service: { name: frontend, port: { name: http } } }

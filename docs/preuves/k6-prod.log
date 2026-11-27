@@ -1,0 +1,40 @@
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{kind:read}
+    ✓ 'p(95)<500' p(95)=5.59ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 160829  382.793552/s
+    checks_succeeded...: 100.00% 160829 out of 160829
+    checks_failed......: 0.00%   0 out of 160829
+
+    ✓ connexion OK
+    ✓ liste des lots
+    ✓ file de validation
+
+    HTTP
+    http_req_duration..............: avg=3.82ms   min=1.73ms   med=3.7ms    max=43.05ms  p(90)=5.15ms  p(95)=5.59ms  
+      { expected_response:true }...: avg=3.82ms   min=1.73ms   med=3.7ms    max=43.05ms  p(90)=5.15ms  p(95)=5.59ms  
+      { kind:read }................: avg=3.82ms   min=1.73ms   med=3.7ms    max=20.41ms  p(90)=5.15ms  p(95)=5.59ms  
+    http_req_failed................: 0.00%  0 out of 160829
+    http_reqs......................: 160829 382.793552/s
+
+    EXECUTION
+    iteration_duration.............: avg=208.23ms min=204.19ms med=208.13ms max=225.98ms p(90)=210.2ms p(95)=210.87ms
+    iterations.....................: 80414  191.395586/s
+    vus............................: 1      min=1           max=60
+    vus_max........................: 60     min=60          max=60
+
+    NETWORK
+    data_received..................: 12 MB  28 kB/s
+    data_sent......................: 6.1 MB 14 kB/s
+
+
+

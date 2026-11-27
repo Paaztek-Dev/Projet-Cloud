@@ -1,0 +1,13 @@
+Service      Naïve (Mo)  Optimisée (Mo)    Gain   (taille compressée au registre = volume transféré à chaque déploiement)
+backend             497              86     83 %
+worker              524             104     80 %
+frontend            481              32     93 %
+TOTAL              1503             222     85 %
+
+Vulnérabilités HIGH+CRITICAL (toutes, corrigeables ou non) — Trivy 0.76.2
+pcb-naive/backend:ref             202  (dont corrigeables : 7)
+pcb-inspect/backend:manual-2       53  (dont corrigeables : 0)
+pcb-naive/worker:ref              202  (dont corrigeables : 7)
+pcb-inspect/worker:manual-2        56  (dont corrigeables : 0)
+pcb-naive/frontend:ref            499  (dont corrigeables : 14)
+pcb-inspect/frontend:manual-2       0  (dont corrigeables : 0)

@@ -1,0 +1,118 @@
+apiVersion: v1
+kind: ConfigMap
+metadata: { name: garage-config }
+data:
+  garage.toml: |
+{{ .Files.Get "files/garage.toml" | indent 4 }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: garage
+  labels: { app.kubernetes.io/name: garage }
+spec:
+  selector: { app.kubernetes.io/name: garage }
+  ports:
+    - { name: s3, port: 3900 }
+    - { name: admin, port: 3903 }
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: garage
+  labels: { app.kubernetes.io/name: garage, app.kubernetes.io/part-of: pcb-inspect }
+spec:
+  serviceName: garage
+  replicas: 1
+  selector:
+    matchLabels: { app.kubernetes.io/name: garage }
+  template:
+    metadata:
+      labels: { app.kubernetes.io/name: garage, app.kubernetes.io/part-of: pcb-inspect }
+      annotations:
+        checksum/config: {{ .Files.Get "files/garage.toml" | sha256sum }}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        {{- include "pcb.podSecurity" . | nindent 8 }}
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+      containers:
+        - name: garage
+          image: {{ .Values.images.garage }}
+          envFrom: [{ secretRef: { name: garage-credentials } }]
+          ports:
+            - { name: s3, containerPort: 3900 }
+            - { name: admin, containerPort: 3903 }
+          # /health ne répond 200 qu'une fois le layout appliqué par le Job d'init :
+          # on teste donc l'ouverture du port pour éviter une dépendance circulaire.
+          readinessProbe:
+            tcpSocket: { port: s3 }
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket: { port: admin }
+            initialDelaySeconds: 20
+            periodSeconds: 20
+          resources: {{- toYaml .Values.garage.resources | nindent 12 }}
+          securityContext: {{- include "pcb.securityContext" . | nindent 12 }}
+          volumeMounts:
+            - { name: config, mountPath: /etc/garage.toml, subPath: garage.toml }
+            - { name: meta, mountPath: /var/lib/garage/meta }
+            - { name: data, mountPath: /var/lib/garage/data }
+      volumes:
+        - { name: config, configMap: { name: garage-config } }
+  volumeClaimTemplates:
+    - metadata: { name: meta }
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources: { requests: { storage: 256Mi } }
+    - metadata: { name: data }
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources: { requests: { storage: {{ .Values.garage.storage }} } }
+---
+# Initialisation idempotente (layout, buckets, clés au moindre privilège)
+apiVersion: v1
+kind: ConfigMap
+metadata: { name: garage-init-script }
+data:
+  init.py: |
+{{ .Files.Get "files/garage-init.py" | indent 4 }}
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: garage-init
+  annotations:
+    helm.sh/hook: post-install,post-upgrade
+    helm.sh/hook-delete-policy: before-hook-creation
+spec:
+  backoffLimit: 6
+  template:
+    metadata:
+      labels: { app.kubernetes.io/name: garage-init }
+    spec:
+      restartPolicy: OnFailure
+      automountServiceAccountToken: false
+      securityContext:
+        {{- include "pcb.podSecurity" . | nindent 8 }}
+        runAsUser: 65534
+      containers:
+        - name: init
+          image: {{ .Values.images.python }}
+          command: ["python", "/scripts/init.py"]
+          env:
+            - { name: GARAGE_ADMIN_URL, value: "http://garage:3903" }
+            - { name: GARAGE_CAPACITY_BYTES, value: {{ .Values.garage.capacityBytes | int64 | toString | quote }} }
+            - { name: STORAGE_CONFIG, value: /config/storage.json }
+            - name: GARAGE_ADMIN_TOKEN
+              valueFrom: { secretKeyRef: { name: garage-credentials, key: GARAGE_ADMIN_TOKEN } }
+          resources: { requests: { cpu: 10m, memory: 32Mi }, limits: { memory: 64Mi } }
+          securityContext: {{- include "pcb.securityContext" . | nindent 12 }}
+          volumeMounts:
+            - { name: script, mountPath: /scripts }
+            - { name: config, mountPath: /config }
+      volumes:
+        - { name: script, configMap: { name: garage-init-script } }
+        - { name: config, secret: { secretName: garage-init-config } }

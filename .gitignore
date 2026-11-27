@@ -1,0 +1,19 @@
+# Secrets et état local — ne jamais versionner
+.env
+*.tfstate
+*.tfstate.*
+.terraform/
+*.tfvars
+!*.tfvars.example
+kubeconfig*
+# Artefacts
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+node_modules/
+dist/
+*.db
+docs/rapport/*.pdf
+!docs/rapport/rapport.pdf

@@ -1,0 +1,57 @@
+{
+  "label": "apres",
+  "par_namespace": {
+    "cert-manager": {
+      "cpu_requests": 0.03,
+      "cpu_utilise": 0.001,
+      "mem_requests_go": 0.17,
+      "mem_utilisee_go": 0.09
+    },
+    "ingress": {
+      "cpu_requests": 0.05,
+      "cpu_utilise": 0.0,
+      "mem_requests_go": 0.07,
+      "mem_utilisee_go": 0.05
+    },
+    "kube-system": {
+      "cpu_requests": 0.52,
+      "cpu_utilise": 0.004,
+      "mem_requests_go": 0.37,
+      "mem_utilisee_go": 0.22
+    },
+    "monitoring": {
+      "cpu_requests": 0.235,
+      "cpu_utilise": 0.03,
+      "mem_requests_go": 2.07,
+      "mem_utilisee_go": 1.64
+    },
+    "pcb-dev": {
+      "cpu_requests": 0.3,
+      "cpu_utilise": 0.01,
+      "mem_requests_go": 0.7,
+      "mem_utilisee_go": 0.35
+    },
+    "pcb-prod": {
+      "cpu_requests": 0.42,
+      "cpu_utilise": 0.013,
+      "mem_requests_go": 0.87,
+      "mem_utilisee_go": 0.5
+    }
+  },
+  "total_cpu_requests": 1.56,
+  "total_mem_requests_go": 4.25,
+  "total_cpu_utilise": 0.06,
+  "total_mem_utilisee_go": 2.86,
+  "pvc_go": 32.7,
+  "noeuds": 2,
+  "type_noeud": "PLAY2-NANO",
+  "cout_mensuel_eur": {
+    "Nœuds (2 x PLAY2-NANO)": 40.21,
+    "Plan de contrôle Kapsule (mutualisé)": 0.0,
+    "Volumes persistants (Block 5K)": 3.11,
+    "Stockage objet (Multi-AZ)": 1.61,
+    "Registre d'images": 0.08,
+    "Load Balancer LB-S + IP": 20.44
+  },
+  "total_mensuel_eur": 65.44
+}

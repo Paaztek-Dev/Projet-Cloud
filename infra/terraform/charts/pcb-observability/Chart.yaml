@@ -1,0 +1,4 @@
+apiVersion: v2
+name: pcb-observability
+description: Règles d'enregistrement (SLI), objectifs (SLO), alertes et tableaux de bord Grafana de PCB Inspect
+version: 1.3.0

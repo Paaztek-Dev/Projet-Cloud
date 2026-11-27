@@ -1,0 +1,99 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+  labels: { app.kubernetes.io/name: backend, app.kubernetes.io/part-of: pcb-inspect }
+spec:
+  # Pas de « replicas » : le nombre de pods est piloté par le HorizontalPodAutoscaler
+  revisionHistoryLimit: 5
+  selector:
+    matchLabels: { app.kubernetes.io/name: backend }
+  # Rolling update sans interruption : un pod supplémentaire est créé et doit être
+  # « prêt » (readinessProbe) avant qu'un ancien pod soit retiré.
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: { maxSurge: 1, maxUnavailable: 0 }
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: backend
+        app.kubernetes.io/part-of: pcb-inspect
+        # Flux réseau autorisés par les NetworkPolicies de la couche données
+        pcb-inspect/access-db: "true"
+        pcb-inspect/access-mq: "true"
+        pcb-inspect/access-s3: "true"
+    spec:
+      serviceAccountName: pcb-app
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 30
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile: { type: RuntimeDefault }
+      # Répartition des réplicas sur des nœuds différents (résilience à la perte d'un nœud)
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector: { matchLabels: { app.kubernetes.io/name: backend } }
+      containers:
+        - name: backend
+          image: pcb-inspect/backend
+          ports: [{ name: http, containerPort: 8000 }]
+          envFrom:
+            - configMapRef: { name: pcb-config }
+            - secretRef: { name: backend-secrets }
+          readinessProbe:
+            httpGet: { path: /readyz, port: http }
+            periodSeconds: 5
+            failureThreshold: 3
+          livenessProbe:
+            httpGet: { path: /healthz, port: http }
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          lifecycle:
+            # Laisse le temps à l'Ingress de retirer le pod avant l'arrêt (zéro requête perdue)
+            preStop: { sleep: { seconds: 5 } }
+          resources:
+            requests: { cpu: 100m, memory: 128Mi }   # max mesuré 107 Mi
+            limits: { memory: 320Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: ["ALL"] }
+          volumeMounts: [{ name: tmp, mountPath: /tmp }]
+      volumes: [{ name: tmp, emptyDir: {} }]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+  labels: { app.kubernetes.io/name: backend }
+spec:
+  selector: { app.kubernetes.io/name: backend }
+  ports: [{ name: http, port: 8000, targetPort: http }]
+---
+# Autoscaling horizontal sur l'utilisation CPU (par rapport aux requests)
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata: { name: backend }
+spec:
+  scaleTargetRef: { apiVersion: apps/v1, kind: Deployment, name: backend }
+  minReplicas: 2
+  maxReplicas: 6
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: { type: Utilization, averageUtilization: 70 }
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: 120
+---
+# Toujours au moins un pod disponible lors des opérations volontaires (drain de nœud...)
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata: { name: backend }
+spec:
+  minAvailable: 1
+  selector: { matchLabels: { app.kubernetes.io/name: backend } }

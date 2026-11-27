@@ -1,0 +1,34 @@
+Consommation par conteneur (fenêtre de 40 min incluant le test de charge) — par pod
+namespace/conteneur                       CPU req  CPU max CPU repos  Mém req  Mém max
+cert-manager/cert-manager-cainjector          10m       1m        0m     64Mi     41Mi
+cert-manager/cert-manager-controller          10m       1m        0m     64Mi     37Mi
+cert-manager/cert-manager-webhook             10m       0m        0m     32Mi     20Mi
+ingress/traefik                               50m     236m        0m     64Mi     67Mi
+monitoring/alertmanager                       10m       0m        0m     32Mi     30Mi
+monitoring/alloy                              20m     114m        2m     96Mi    103Mi
+monitoring/config-reloader                    10m       0m        0m     50Mi     21Mi
+monitoring/grafana                            50m       7m        6m    128Mi    318Mi
+monitoring/grafana-sc-dashboard                0m       1m        0m      0Mi     81Mi
+monitoring/grafana-sc-datasources              0m       0m        0m      0Mi     79Mi
+monitoring/kube-prometheus-stack              50m       2m        1m     64Mi     42Mi
+monitoring/kube-state-metrics                 10m       2m        1m     64Mi     32Mi
+monitoring/loki                              100m      12m        3m    256Mi    208Mi
+monitoring/loki-sc-rules                       0m       0m        0m      0Mi     72Mi
+monitoring/node-exporter                      10m       2m        1m     32Mi     18Mi
+monitoring/prometheus                        200m      15m       10m    512Mi    580Mi
+pcb-dev/backend                              100m      29m        2m    160Mi    107Mi
+pcb-dev/frontend                              20m       0m        0m     32Mi     25Mi
+pcb-dev/garage                                50m       2m        0m     64Mi     13Mi
+pcb-dev/init                                  10m       0m        0m     32Mi      0Mi
+pcb-dev/migrate                               50m       0m        0m    128Mi      0Mi
+pcb-dev/postgres                             100m       8m        6m    256Mi     37Mi
+pcb-dev/rabbitmq                             100m     438m      342m    256Mi    230Mi
+pcb-dev/worker                                50m      15m        0m    128Mi     82Mi
+pcb-prod/backend                             100m     296m        2m    160Mi    107Mi
+pcb-prod/frontend                             20m       1m        0m     32Mi     25Mi
+pcb-prod/garage                               50m       1m        0m     64Mi     12Mi
+pcb-prod/init                                 10m       0m        0m     32Mi      0Mi
+pcb-prod/migrate                              50m       0m        0m    128Mi      0Mi
+pcb-prod/postgres                            100m     258m        6m    256Mi     80Mi
+pcb-prod/rabbitmq                            100m     444m      351m    256Mi    229Mi
+pcb-prod/worker                               50m      13m        0m    128Mi     62Mi

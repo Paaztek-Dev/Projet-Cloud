@@ -1,0 +1,10 @@
+Test de bout en bout sur https://pcb.localhost
+  ✔ connexion administrateur
+  ✔ comptes opérateur et expert disponibles
+  ✔ lot OF-20261126-210837 créé (id 1)
+  ✔ 6 photos téléversées (stockage objet)
+  ✔ miniatures générées par le worker (traitement asynchrone)
+  ✔ décisions OK/KO de l'expert enregistrées
+  ✔ rapport PDF généré par le worker et téléchargé (2620 octets)
+  ✔ contrôle d'accès : un opérateur ne peut pas valider (403)
+Parcours complet validé.

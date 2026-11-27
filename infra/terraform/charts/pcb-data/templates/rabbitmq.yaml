@@ -1,0 +1,65 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: rabbitmq
+  labels: { app.kubernetes.io/name: rabbitmq }
+spec:
+  selector: { app.kubernetes.io/name: rabbitmq }
+  ports:
+    - { name: amqp, port: 5672 }
+    - { name: metrics, port: 15692 }
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: rabbitmq
+  labels: { app.kubernetes.io/name: rabbitmq, app.kubernetes.io/part-of: pcb-inspect }
+spec:
+  serviceName: rabbitmq
+  replicas: 1
+  selector:
+    matchLabels: { app.kubernetes.io/name: rabbitmq }
+  template:
+    metadata:
+      labels: { app.kubernetes.io/name: rabbitmq, app.kubernetes.io/part-of: pcb-inspect }
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        {{- include "pcb.podSecurity" . | nindent 8 }}
+        runAsUser: 100     # utilisateur « rabbitmq » de l'image alpine
+        runAsGroup: 101
+        fsGroup: 101
+      containers:
+        - name: rabbitmq
+          image: {{ .Values.images.rabbitmq }}
+          envFrom: [{ secretRef: { name: rabbitmq-credentials } }]
+          env:
+            # Par défaut, Erlang démarre un ordonnanceur par cœur de l'HÔTE (32 ici), avec attente
+            # active. On limite à 2 ordonnanceurs sans attente active, adapté à un petit conteneur.
+            - name: RABBITMQ_SERVER_ADDITIONAL_ERL_ARGS
+              value: "+S 2:2 +sbwt none +sbwtdcpu none +sbwtdio none"
+          ports:
+            - { name: amqp, containerPort: 5672 }
+            - { name: metrics, containerPort: 15692 }
+          # Sondes TCP plutôt que « rabbitmq-diagnostics » : chaque appel de l'outil CLI démarre
+          # une machine virtuelle Erlang complète, soit ~0,35 à 0,7 vCPU consommés en permanence
+          # (mesuré). Le test d'ouverture du port AMQP est quasiment gratuit (optimisation FinOps).
+          readinessProbe:
+            tcpSocket: { port: amqp }
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket: { port: amqp }
+            initialDelaySeconds: 60
+            periodSeconds: 30
+          resources: {{- toYaml .Values.rabbitmq.resources | nindent 12 }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: { drop: ["ALL"] }
+          volumeMounts:
+            - { name: data, mountPath: /var/lib/rabbitmq }
+  volumeClaimTemplates:
+    - metadata: { name: data }
+      spec:
+        accessModes: [ReadWriteOnce]
+        resources: { requests: { storage: {{ .Values.rabbitmq.storage }} } }

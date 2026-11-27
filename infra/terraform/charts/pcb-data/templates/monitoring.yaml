@@ -1,0 +1,13 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata: { name: rabbitmq }
+spec:
+  selector: { matchLabels: { app.kubernetes.io/name: rabbitmq } }
+  endpoints: [{ port: metrics, interval: 30s }]
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata: { name: garage }
+spec:
+  selector: { matchLabels: { app.kubernetes.io/name: garage } }
+  endpoints: [{ port: admin, path: /metrics, interval: 30s }]

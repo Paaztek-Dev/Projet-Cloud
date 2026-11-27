@@ -1,0 +1,44 @@
+# Segmentation réseau : tout le trafic entrant est refusé par défaut dans le namespace,
+# puis ouvert flux par flux. Les pods applicatifs déclarent leurs besoins par libellés.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: default-deny-ingress }
+spec:
+  podSelector: {}
+  policyTypes: [Ingress]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: postgres-ingress }
+spec:
+  podSelector: { matchLabels: { app.kubernetes.io/name: postgres } }
+  policyTypes: [Ingress]
+  ingress:
+    - from: [{ podSelector: { matchLabels: { pcb-inspect/access-db: "true" } } }]
+      ports: [{ port: 5432 }]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: rabbitmq-ingress }
+spec:
+  podSelector: { matchLabels: { app.kubernetes.io/name: rabbitmq } }
+  policyTypes: [Ingress]
+  ingress:
+    - from: [{ podSelector: { matchLabels: { pcb-inspect/access-mq: "true" } } }]
+      ports: [{ port: 5672 }]
+    - from: [{ namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: monitoring } } }]
+      ports: [{ port: 15692 }]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: garage-ingress }
+spec:
+  podSelector: { matchLabels: { app.kubernetes.io/name: garage } }
+  policyTypes: [Ingress]
+  ingress:
+    - from: [{ podSelector: { matchLabels: { pcb-inspect/access-s3: "true" } } }]
+      ports: [{ port: 3900 }]
+    - from:
+        - podSelector: { matchLabels: { app.kubernetes.io/name: garage-init } }
+        - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: monitoring } }
+      ports: [{ port: 3903 }]

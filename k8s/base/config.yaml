@@ -1,0 +1,18 @@
+# Configuration non sensible (les secrets sont fournis par Terraform : backend-secrets, worker-secrets...)
+apiVersion: v1
+kind: ConfigMap
+metadata: { name: pcb-config }
+data:
+  APP_ENV: base
+  LOG_LEVEL: INFO
+  S3_ENDPOINT: http://garage:3900
+  S3_REGION: garage
+  S3_BUCKET_IMAGES: pcb-images
+  S3_BUCKET_REPORTS: pcb-reports
+  S3_BUCKET_BACKUPS: pcb-backups
+  AMQP_QUEUE: pcb.tasks
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: { name: pcb-app }
+automountServiceAccountToken: false

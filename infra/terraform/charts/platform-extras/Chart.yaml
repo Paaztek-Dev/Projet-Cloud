@@ -1,0 +1,4 @@
+apiVersion: v2
+name: platform-extras
+description: Ressources de plateforme dépendant de CRD (autorité de certification locale)
+version: 1.0.0

@@ -1,0 +1,40 @@
+# Contrôleur d'Ingress Traefik exposé en NodePort (mappé sur 80/443 de la machine par kind)
+ingressClass:
+  enabled: true
+  isDefaultClass: true
+  name: traefik
+providers:
+  kubernetesIngress:
+    enabled: true
+  kubernetesCRD:
+    enabled: true
+service:
+  spec:
+    type: NodePort
+ports:
+  web:
+    nodePort: 30080
+    # Tout le trafic HTTP est redirigé vers HTTPS (chiffrement en transit)
+    http:
+      redirections:
+        entryPoint:
+          to: websecure
+          scheme: https
+          permanent: true
+  websecure:
+    nodePort: 30443
+    http:
+      tls:
+        enabled: true
+log:
+  format: json
+accessLog:
+  enabled: true
+  format: json
+metrics:
+  prometheus:
+    serviceMonitor:
+      enabled: true
+resources:
+  requests: { cpu: 50m, memory: 64Mi }
+  limits: { memory: 256Mi }

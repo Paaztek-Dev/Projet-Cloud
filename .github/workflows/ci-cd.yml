@@ -1,0 +1,155 @@
+# Pipeline CI/CD de PCB Inspect
+#   push (toute branche) : lint -> tests -> build + scan de sécurité -> publication des images
+#   push sur main        : + déploiement automatique en dev, test de bout en bout,
+#                          puis déploiement en prod (approbation manuelle via l'environnement « production »)
+# Exécutable tel quel en local avec « act » : scripts/ci-local.sh
+name: ci-cd
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: ci-cd-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  # Registre d'images : registre local du cluster kind par défaut, ghcr.io/<owner> sur GitHub
+  REGISTRY: ${{ vars.REGISTRY || 'localhost:5001' }}
+  TAG: ${{ github.sha }}
+  PYTHON_VERSION: "3.14"
+  TRIVY_IMAGE: aquasec/trivy:0.76.2@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb
+  HADOLINT_IMAGE: hadolint/hadolint:v2.15.1@sha256:32dac94127fd60b7b7e3fbfc65e1383b9b5e25c9bfd7b8536de7a539fe68a12d
+  GITLEAKS_IMAGE: zricethezav/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+
+jobs:
+  lint:
+    name: Lint (code, Dockerfiles, IaC) + détection de secrets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }   # historique complet pour Gitleaks
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ env.PYTHON_VERSION }}" }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: hashicorp/setup-terraform@v3
+        with: { terraform_wrapper: false }
+      - name: Ruff (API + worker, règles de sécurité Bandit incluses)
+        run: |
+          pip install -q ruff==0.17.6
+          ruff check backend worker
+          ruff format --check backend worker
+      - name: ESLint (front-end)
+        working-directory: frontend
+        run: npm ci --no-audit --no-fund && npm run lint
+      - name: Hadolint (bonnes pratiques Dockerfile)
+        run: |
+          for f in backend worker frontend; do
+            docker run --rm -i "$HADOLINT_IMAGE" hadolint --failure-threshold warning - < "$f/Dockerfile"
+          done
+      - name: Terraform fmt + validate
+        working-directory: infra/terraform
+        run: |
+          terraform fmt -check -recursive
+          terraform init -backend=false -input=false >/dev/null
+          terraform validate
+      - name: Gitleaks (aucun secret dans l'historique Git)
+        # Mode « git » : analyse tous les commits, et uniquement le contenu versionné
+        run: docker run --rm -v "$PWD:/repo" "$GITLEAKS_IMAGE" git /repo --redact --no-banner
+
+  test:
+    name: Tests unitaires et d'API
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ env.PYTHON_VERSION }}" }
+      - name: Tests de l'API
+        working-directory: backend
+        run: pip install -q -r requirements-dev.txt && pytest -q
+      - name: Tests du worker
+        working-directory: worker
+        run: pip install -q -r requirements-dev.txt && pytest -q
+
+  build:
+    name: Build, scan de sécurité et publication des images
+    needs: [lint, test]
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        service: [backend, worker, frontend]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Connexion au registre GHCR
+        if: startsWith(env.REGISTRY, 'ghcr.io')
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+      - name: Build de l'image
+        run: docker build -t "$REGISTRY/pcb-inspect/${{ matrix.service }}:$TAG" ${{ matrix.service }}
+      - name: Trivy — vulnérabilités (bloquant si HIGH/CRITICAL corrigeable)
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock "$TRIVY_IMAGE" image \
+            --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 --no-progress \
+            "$REGISTRY/pcb-inspect/${{ matrix.service }}:$TAG"
+      - name: Publication (tag = SHA du commit)
+        if: github.event_name == 'push'
+        run: docker push "$REGISTRY/pcb-inspect/${{ matrix.service }}:$TAG"
+
+  scan-config:
+    name: Trivy — mauvaises configurations Kubernetes / Terraform (informatif)
+    needs: [lint]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          docker run --rm -v "$PWD:/src" "$TRIVY_IMAGE" config --severity HIGH,CRITICAL --exit-code 0 /src/k8s
+          docker run --rm -v "$PWD:/src" "$TRIVY_IMAGE" config --severity HIGH,CRITICAL --exit-code 0 /src/infra/terraform/charts
+
+  deploy-dev:
+    name: Déploiement dev + test de bout en bout
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [build]
+    # Le cluster est local : déploiement depuis un runner auto-hébergé (ou act)
+    runs-on: ${{ vars.DEPLOY_RUNNER || 'ubuntu-latest' }}
+    environment: dev
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/setup-kubectl@v4
+        with: { version: v1.37.3 }
+      - name: kubeconfig restreint (compte ci-deployer, namespace pcb-dev)
+        run: |
+          echo "${{ secrets.KUBECONFIG_DEV_B64 }}" | base64 -d > "$RUNNER_TEMP/kubeconfig"
+          chmod 600 "$RUNNER_TEMP/kubeconfig"
+          echo "KUBECONFIG=$RUNNER_TEMP/kubeconfig" >> "$GITHUB_ENV"
+      - name: Déploiement (rolling update)
+        run: ./scripts/deploy.sh dev "$TAG"
+      - name: Test de bout en bout
+        env:
+          BASE_URL: https://dev.pcb.localhost
+          INSECURE: "1"
+          ADMIN_EMAIL: admin@pcb-inspect.fr
+          ADMIN_PASSWORD: ${{ secrets.DEV_ADMIN_PASSWORD }}
+        run: python3 scripts/smoke-test.py
+
+  deploy-prod:
+    name: Déploiement prod
+    needs: [deploy-dev]
+    runs-on: ${{ vars.DEPLOY_RUNNER || 'ubuntu-latest' }}
+    # Sur GitHub, l'environnement « production » exige une approbation manuelle
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/setup-kubectl@v4
+        with: { version: v1.37.3 }
+      - name: kubeconfig restreint (compte ci-deployer, namespace pcb-prod)
+        run: |
+          echo "${{ secrets.KUBECONFIG_PROD_B64 }}" | base64 -d > "$RUNNER_TEMP/kubeconfig"
+          chmod 600 "$RUNNER_TEMP/kubeconfig"
+          echo "KUBECONFIG=$RUNNER_TEMP/kubeconfig" >> "$GITHUB_ENV"
+      - name: Déploiement (rolling update)
+        run: ./scripts/deploy.sh prod "$TAG"

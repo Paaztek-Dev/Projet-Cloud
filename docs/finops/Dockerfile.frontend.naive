@@ -1,0 +1,7 @@
+# Version « naïve » (référence de mesure FinOps, NON utilisée en production) :
+# l'image Node complète embarque sources, node_modules et serveur de développement.
+FROM node:22
+WORKDIR /app
+COPY . .
+RUN npm install && npm run build
+CMD ["npx", "vite", "preview", "--host", "0.0.0.0", "--port", "8080"]

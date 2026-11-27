@@ -1,0 +1,79 @@
+# Migrations du schéma + compte admin initial, exécuté par la CI/CD à chaque déploiement
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: migrate
+  labels: { app.kubernetes.io/name: migrate }
+spec:
+  backoffLimit: 3
+  ttlSecondsAfterFinished: 3600
+  template:
+    metadata:
+      labels: { app.kubernetes.io/name: migrate, pcb-inspect/access-db: "true" }
+    spec:
+      restartPolicy: OnFailure
+      serviceAccountName: pcb-app
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile: { type: RuntimeDefault }
+      containers:
+        - name: migrate
+          image: pcb-inspect/backend
+          command: ["sh", "-c", "alembic upgrade head && python -m app.bootstrap"]
+          envFrom:
+            - configMapRef: { name: pcb-config }
+            - secretRef: { name: backend-secrets }
+          resources:
+            requests: { cpu: 50m, memory: 128Mi }
+            limits: { memory: 256Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: ["ALL"] }
+---
+# Sauvegarde planifiée de PostgreSQL vers le stockage objet (bucket pcb-backups, chiffré SSE-C)
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: postgres-backup
+  labels: { app.kubernetes.io/name: postgres-backup }
+spec:
+  schedule: "0 2 * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      template:
+        metadata:
+          labels:
+            app.kubernetes.io/name: postgres-backup
+            pcb-inspect/access-db: "true"
+            pcb-inspect/access-s3: "true"
+        spec:
+          restartPolicy: OnFailure
+          serviceAccountName: pcb-app
+          automountServiceAccountToken: false
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            seccompProfile: { type: RuntimeDefault }
+          containers:
+            - name: backup
+              image: pcb-inspect/worker
+              command: ["python", "-m", "worker.backup"]
+              envFrom:
+                - configMapRef: { name: pcb-config }
+                - secretRef: { name: backup-secrets }
+              resources:
+                requests: { cpu: 50m, memory: 64Mi }
+                limits: { memory: 256Mi }
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities: { drop: ["ALL"] }
+              volumeMounts: [{ name: tmp, mountPath: /tmp }]
+          volumes: [{ name: tmp, emptyDir: {} }]

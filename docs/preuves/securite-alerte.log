@@ -1,0 +1,19 @@
+21:18:54 PCBAuthBruteForce : inactive
+21:18:59 PCBAuthBruteForce : inactive
+21:19:04 PCBAuthBruteForce : inactive
+21:19:09 PCBAuthBruteForce : inactive
+21:19:14 PCBAuthBruteForce : inactive
+21:19:19 PCBAuthBruteForce : inactive
+21:19:24 PCBAuthBruteForce : inactive
+21:19:29 PCBAuthBruteForce : firing
+Derniers événements de sécurité (Loki) :
+{"ts": "2026-11-26T20:18:54.668126+00:00", "level": "INFO", "logger": "security", "msg": "login_failed", "category": "security", "event": "login_failed", "email": "admin@pcb-inspect.fr", "client": "172.21.0.3"}
+
+{"ts": "2026-11-26T20:18:54.547927+00:00", "level": "INFO", "logger": "security", "msg": "login_failed", "category": "security", "event": "login_failed", "email": "admin@pcb-inspect.fr", "client": "172.21.0.3"}
+
+{"ts": "2026-11-26T20:18:54.738631+00:00", "level": "INFO", "logger": "security", "msg": "login_failed", "category": "security", "event": "login_failed", "email": "admin@pcb-inspect.fr", "client": "172.21.0.3"}
+
+{"ts": "2026-11-26T20:18:54.611955+00:00", "level": "INFO", "logger": "security", "msg": "login_failed", "category": "security", "event": "login_failed", "email": "admin@pcb-inspect.fr", "client": "172.21.0.3"}
+
+{"ts": "2026-11-26T20:18:54.492386+00:00", "level": "INFO", "logger": "security", "msg": "login_failed", "category": "security", "event": "login_failed", "email": "admin@pcb-inspect.fr", "client": "172.21.0.3"}
+

@@ -1,0 +1,879 @@
+time="2026-11-26T21:35:47+01:00" level=info msg="Using docker host 'unix:///var/run/docker.sock', and daemon socket 'unix:///var/run/docker.sock'"
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ] ⭐ Run Set up job
+[ci-cd/Tests unitaires et d'API                             ] ⭐ Run Set up job
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ] 🚀  Start image=catthehacker/ubuntu:act-24.04
+[ci-cd/Tests unitaires et d'API                             ] 🚀  Start image=catthehacker/ubuntu:act-24.04
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   🐳  docker pull image=catthehacker/ubuntu:act-24.04 platform= username= forcePull=true
+[ci-cd/Tests unitaires et d'API                             ]   🐳  docker pull image=catthehacker/ubuntu:act-24.04 platform= username= forcePull=true
+[ci-cd/Tests unitaires et d'API                             ]   🐳  docker create image=catthehacker/ubuntu:act-24.04 platform= entrypoint=["tail" "-f" "/dev/null"] cmd=[] network="host"
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   🐳  docker create image=catthehacker/ubuntu:act-24.04 platform= entrypoint=["tail" "-f" "/dev/null"] cmd=[] network="host"
+[ci-cd/Tests unitaires et d'API                             ]   🐳  docker run image=catthehacker/ubuntu:act-24.04 platform= entrypoint=["tail" "-f" "/dev/null"] cmd=[] network="host"
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   🐳  docker run image=catthehacker/ubuntu:act-24.04 platform= entrypoint=["tail" "-f" "/dev/null"] cmd=[] network="host"
+[ci-cd/Tests unitaires et d'API                             ]   🐳  docker exec cmd=[node --no-warnings -e console.log(process.execPath)] user= workdir=
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   🐳  docker exec cmd=[node --no-warnings -e console.log(process.execPath)] user= workdir=
+[ci-cd/Tests unitaires et d'API                             ]   ✅  Success - Set up job
+[ci-cd/Tests unitaires et d'API                             ]   ☁  git clone 'https://github.com/actions/setup-python' # ref=v5
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   ✅  Success - Set up job
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   ☁  git clone 'https://github.com/actions/setup-python' # ref=v5
+[ci-cd/Tests unitaires et d'API                             ] ⭐ Run Main actions/checkout@v4
+[ci-cd/Tests unitaires et d'API                             ]   🐳  docker cp src=/home/eliott/Hexagone/RNCP/BLOC3/pcb-inspect/. dst=/home/eliott/Hexagone/RNCP/BLOC3/pcb-inspect
+[ci-cd/Tests unitaires et d'API                             ]   ✅  Success - Main actions/checkout@v4 [99.075874ms]
+[ci-cd/Tests unitaires et d'API                             ] ⭐ Run Main actions/setup-python@v5
+[ci-cd/Tests unitaires et d'API                             ]   🐳  docker cp src=/home/eliott/.cache/act/actions-setup-python@v5/ dst=/var/run/act/actions/actions-setup-python@v5/
+[ci-cd/Tests unitaires et d'API                             ]   🐳  docker exec cmd=[/opt/acttoolcache/node/24.22.3/x64/bin/node /var/run/act/actions/actions-setup-python@v5/dist/setup/index.js] user= workdir=
+[ci-cd/Tests unitaires et d'API                             ]   ❓  ::group::Installed versions
+[ci-cd/Tests unitaires et d'API                             ]   | (node:31) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+[ci-cd/Tests unitaires et d'API                             ]   | (Use `node --trace-deprecation ...` to show where the warning was created)
+[ci-cd/Tests unitaires et d'API                             ]   | Successfully set up CPython (3.14.10)
+[ci-cd/Tests unitaires et d'API                             ]   ❓  ::endgroup::
+[ci-cd/Tests unitaires et d'API                             ]   ❓ add-matcher /run/act/actions/actions-setup-python@v5/.github/python.json
+[ci-cd/Tests unitaires et d'API                             ]   ✅  Success - Main actions/setup-python@v5 [271.68061ms]
+[ci-cd/Tests unitaires et d'API                             ]   ⚙  ::set-env:: pythonLocation=/opt/hostedtoolcache/Python/3.14.10/x64
+[ci-cd/Tests unitaires et d'API                             ]   ⚙  ::set-env:: PKG_CONFIG_PATH=/opt/hostedtoolcache/Python/3.14.10/x64/lib/pkgconfig
+[ci-cd/Tests unitaires et d'API                             ]   ⚙  ::set-env:: Python_ROOT_DIR=/opt/hostedtoolcache/Python/3.14.10/x64
+[ci-cd/Tests unitaires et d'API                             ]   ⚙  ::set-env:: Python2_ROOT_DIR=/opt/hostedtoolcache/Python/3.14.10/x64
+[ci-cd/Tests unitaires et d'API                             ]   ⚙  ::set-env:: Python3_ROOT_DIR=/opt/hostedtoolcache/Python/3.14.10/x64
+[ci-cd/Tests unitaires et d'API                             ]   ⚙  ::set-env:: LD_LIBRARY_PATH=/opt/hostedtoolcache/Python/3.14.10/x64/lib
+[ci-cd/Tests unitaires et d'API                             ]   ⚙  ::set-output:: python-version=3.14.10
+[ci-cd/Tests unitaires et d'API                             ]   ⚙  ::set-output:: python-path=/opt/hostedtoolcache/Python/3.14.10/x64/bin/python
+[ci-cd/Tests unitaires et d'API                             ]   ⚙  ::add-path:: /opt/hostedtoolcache/Python/3.14.10/x64
+[ci-cd/Tests unitaires et d'API                             ]   ⚙  ::add-path:: /opt/hostedtoolcache/Python/3.14.10/x64/bin
+[ci-cd/Tests unitaires et d'API                             ] ⭐ Run Main Tests de l'API
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   ☁  git clone 'https://github.com/actions/setup-node' # ref=v4
+[ci-cd/Tests unitaires et d'API                             ]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/2] user= workdir=backend
+[ci-cd/Tests unitaires et d'API                             ]   | WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   ☁  git clone 'https://github.com/hashicorp/setup-terraform' # ref=v3
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ] ⭐ Run Main actions/checkout@v4
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   🐳  docker cp src=/home/eliott/Hexagone/RNCP/BLOC3/pcb-inspect/. dst=/home/eliott/Hexagone/RNCP/BLOC3/pcb-inspect
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   ✅  Success - Main actions/checkout@v4 [105.011919ms]
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ] ⭐ Run Main actions/setup-python@v5
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   🐳  docker cp src=/home/eliott/.cache/act/actions-setup-python@v5/ dst=/var/run/act/actions/actions-setup-python@v5/
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   🐳  docker exec cmd=[/opt/acttoolcache/node/24.22.3/x64/bin/node /var/run/act/actions/actions-setup-python@v5/dist/setup/index.js] user= workdir=
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   ❓  ::group::Installed versions
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   | (node:31) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   | (Use `node --trace-deprecation ...` to show where the warning was created)
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   | Successfully set up CPython (3.14.10)
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   ❓  ::endgroup::
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   ❓ add-matcher /run/act/actions/actions-setup-python@v5/.github/python.json
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   ✅  Success - Main actions/setup-python@v5 [305.889218ms]
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   ⚙  ::set-env:: pythonLocation=/opt/hostedtoolcache/Python/3.14.10/x64
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   ⚙  ::set-env:: PKG_CONFIG_PATH=/opt/hostedtoolcache/Python/3.14.10/x64/lib/pkgconfig
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   ⚙  ::set-env:: Python_ROOT_DIR=/opt/hostedtoolcache/Python/3.14.10/x64
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   ⚙  ::set-env:: Python2_ROOT_DIR=/opt/hostedtoolcache/Python/3.14.10/x64
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   ⚙  ::set-env:: Python3_ROOT_DIR=/opt/hostedtoolcache/Python/3.14.10/x64
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   ⚙  ::set-env:: LD_LIBRARY_PATH=/opt/hostedtoolcache/Python/3.14.10/x64/lib
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   ⚙  ::set-output:: python-version=3.14.10
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   ⚙  ::set-output:: python-path=/opt/hostedtoolcache/Python/3.14.10/x64/bin/python
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   ⚙  ::add-path:: /opt/hostedtoolcache/Python/3.14.10/x64
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   ⚙  ::add-path:: /opt/hostedtoolcache/Python/3.14.10/x64/bin
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ] ⭐ Run Main actions/setup-node@v4
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   🐳  docker cp src=/home/eliott/.cache/act/actions-setup-node@v4/ dst=/var/run/act/actions/actions-setup-node@v4/
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   🐳  docker exec cmd=[/opt/acttoolcache/node/24.22.3/x64/bin/node /var/run/act/actions/actions-setup-node@v4/dist/setup/index.js] user= workdir=
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   | Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   | (node:44) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   | (Use `node --trace-deprecation ...` to show where the warning was created)
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   ❓  ::group::Environment details
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   | node: v22.23.5
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   | npm: 10.9.9
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   | yarn: 
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   ❓  ::endgroup::
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   ❓ add-matcher /run/act/actions/actions-setup-node@v4/.github/tsc.json
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   ❓ add-matcher /run/act/actions/actions-setup-node@v4/.github/eslint-stylish.json
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   ❓ add-matcher /run/act/actions/actions-setup-node@v4/.github/eslint-compact.json
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   ✅  Success - Main actions/setup-node@v4 [408.128725ms]
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   ⚙  ::set-output:: node-version=v22.23.5
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   ⚙  ::add-path:: /opt/hostedtoolcache/node/22.23.5/x64/bin
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ] ⭐ Run Main hashicorp/setup-terraform@v3
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   🐳  docker cp src=/home/eliott/.cache/act/hashicorp-setup-terraform@v3/ dst=/var/run/act/actions/hashicorp-setup-terraform@v3/
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   🐳  docker exec cmd=[/opt/acttoolcache/node/24.22.3/x64/bin/node /var/run/act/actions/hashicorp-setup-terraform@v3/dist/index.js] user= workdir=
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   | (node:73) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   | (Use `node --trace-deprecation ...` to show where the warning was created)
+[ci-cd/Tests unitaires et d'API                             ]   | ........                                                                 [100%]
+[ci-cd/Tests unitaires et d'API                             ]   | =============================== warnings summary ===============================
+[ci-cd/Tests unitaires et d'API                             ]   | ../../../../../../../opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/fastapi/testclient.py:1
+[ci-cd/Tests unitaires et d'API                             ]   |   /opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+[ci-cd/Tests unitaires et d'API                             ]   |     from starlette.testclient import TestClient as TestClient  # noqa
+[ci-cd/Tests unitaires et d'API                             ]   | 
+[ci-cd/Tests unitaires et d'API                             ]   | -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+[ci-cd/Tests unitaires et d'API                             ]   | 8 passed, 1 warning in 1.59s
+[ci-cd/Tests unitaires et d'API                             ]   ✅  Success - Main Tests de l'API [2.587020196s]
+[ci-cd/Tests unitaires et d'API                             ] ⭐ Run Main Tests du worker
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   | [command]/usr/bin/unzip -o -q /tmp/326e48e0-e095-490f-970b-7c20a4b3b40a
+[ci-cd/Tests unitaires et d'API                             ]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/3] user= workdir=worker
+[ci-cd/Tests unitaires et d'API                             ]   | WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   ✅  Success - Main hashicorp/setup-terraform@v3 [1.289903963s]
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   ⚙  ::add-path:: /tmp/35ef4ca1-b27c-4bfa-be72-126cefb8ca67
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ] ⭐ Run Main Ruff (API + worker, règles de sécurité Bandit incluses)
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/4] user= workdir=
+[ci-cd/Tests unitaires et d'API                             ]   | .....                                                                    [100%]
+[ci-cd/Tests unitaires et d'API                             ]   | =============================== warnings summary ===============================
+[ci-cd/Tests unitaires et d'API                             ]   | tests/test_tasks.py::test_rapport_pdf
+[ci-cd/Tests unitaires et d'API                             ]   |   /opt/hostedtoolcache/Python/3.14.10/x64/lib/python3.14/site-packages/sqlalchemy/engine/default.py:1192: DeprecationWarning: The default datetime adapter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+[ci-cd/Tests unitaires et d'API                             ]   |     cursor.execute(statement, parameters)
+[ci-cd/Tests unitaires et d'API                             ]   | 
+[ci-cd/Tests unitaires et d'API                             ]   | -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+[ci-cd/Tests unitaires et d'API                             ]   | 5 passed, 1 warning in 0.24s
+[ci-cd/Tests unitaires et d'API                             ]   ✅  Success - Main Tests du worker [740.405998ms]
+[ci-cd/Tests unitaires et d'API                             ] ⭐ Run Post actions/setup-python@v5
+[ci-cd/Tests unitaires et d'API                             ]   🐳  docker exec cmd=[/opt/acttoolcache/node/24.22.3/x64/bin/node /var/run/act/actions/actions-setup-python@v5/dist/cache-save/index.js] user= workdir=
+[ci-cd/Tests unitaires et d'API                             ]   | (node:1732) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+[ci-cd/Tests unitaires et d'API                             ]   | (Use `node --trace-deprecation ...` to show where the warning was created)
+[ci-cd/Tests unitaires et d'API                             ]   ✅  Success - Post actions/setup-python@v5 [112.006065ms]
+[ci-cd/Tests unitaires et d'API                             ] ⭐ Run Complete job
+[ci-cd/Tests unitaires et d'API                             ] Cleaning up container for job Tests unitaires et d'API
+[ci-cd/Tests unitaires et d'API                             ]   ✅  Success - Complete job
+[ci-cd/Tests unitaires et d'API                             ] 🏁  Job succeeded
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   | WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   | All checks passed!
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   | 26 files already formatted
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   ✅  Success - Main Ruff (API + worker, règles de sécurité Bandit incluses) [806.082163ms]
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ] ⭐ Run Main ESLint (front-end)
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/5] user= workdir=frontend
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   | 
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   | added 142 packages in 1s
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   | 
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   | > pcb-inspect-frontend@1.0.0 lint
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   | > eslint .
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   | 
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   ✅  Success - Main ESLint (front-end) [1.788659197s]
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ] ⭐ Run Main Hadolint (bonnes pratiques Dockerfile)
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/6] user= workdir=
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   | -:14 DL3066 [92minfo[0m: Non-numeric user-id may not be resolvable by host system
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   ✅  Success - Main Hadolint (bonnes pratiques Dockerfile) [1.021951652s]
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ] ⭐ Run Main Terraform fmt + validate
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/7] user= workdir=infra/terraform
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   | [32m[1mSuccess![0m The configuration is valid.
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   | [0m
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   ✅  Success - Main Terraform fmt + validate [7.13397414s]
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ] ⭐ Run Main Gitleaks (aucun secret dans l'historique Git)
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/8] user= workdir=
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   | [90m8:36PM[0m [32mINF[0m [1m5 commits scanned.[0m
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   | [90m8:36PM[0m [32mINF[0m [1mscanned ~1812569 bytes (1.81 MB) in 97.5ms[0m
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   | [90m8:36PM[0m [32mINF[0m [1mno leaks found[0m
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   ✅  Success - Main Gitleaks (aucun secret dans l'historique Git) [529.738243ms]
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ] ⭐ Run Post actions/setup-node@v4
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   🐳  docker exec cmd=[/opt/acttoolcache/node/24.22.3/x64/bin/node /var/run/act/actions/actions-setup-node@v4/dist/cache-save/index.js] user= workdir=
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   | (node:604) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   | (Use `node --trace-deprecation ...` to show where the warning was created)
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   ✅  Success - Post actions/setup-node@v4 [104.778882ms]
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ] ⭐ Run Post actions/setup-python@v5
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   🐳  docker exec cmd=[/opt/acttoolcache/node/24.22.3/x64/bin/node /var/run/act/actions/actions-setup-python@v5/dist/cache-save/index.js] user= workdir=
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   | (node:617) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   | (Use `node --trace-deprecation ...` to show where the warning was created)
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   ✅  Success - Post actions/setup-python@v5 [109.449111ms]
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ] ⭐ Run Complete job
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ] Cleaning up container for job Lint (code, Dockerfiles, IaC) + détection de secrets
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ]   ✅  Success - Complete job
+[ci-cd/Lint (code, Dockerfiles, IaC) + détection de secrets ] 🏁  Job succeeded
+[ci-cd/Build, scan de sécurité et publication des images-1                   ] ⭐ Run Set up job
+[ci-cd/Build, scan de sécurité et publication des images-2                   ] ⭐ Run Set up job
+[ci-cd/Build, scan de sécurité et publication des images-3                   ] ⭐ Run Set up job
+[ci-cd/Build, scan de sécurité et publication des images-2                   ] 🚀  Start image=catthehacker/ubuntu:act-24.04
+[ci-cd/Build, scan de sécurité et publication des images-1                   ] 🚀  Start image=catthehacker/ubuntu:act-24.04
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ] ⭐ Run Set up job
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ] 🚀  Start image=catthehacker/ubuntu:act-24.04
+[ci-cd/Build, scan de sécurité et publication des images-3                   ] 🚀  Start image=catthehacker/ubuntu:act-24.04
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   🐳  docker pull image=catthehacker/ubuntu:act-24.04 platform= username= forcePull=true
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   🐳  docker pull image=catthehacker/ubuntu:act-24.04 platform= username= forcePull=true
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   🐳  docker pull image=catthehacker/ubuntu:act-24.04 platform= username= forcePull=true
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   🐳  docker pull image=catthehacker/ubuntu:act-24.04 platform= username= forcePull=true
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   🐳  docker create image=catthehacker/ubuntu:act-24.04 platform= entrypoint=["tail" "-f" "/dev/null"] cmd=[] network="host"
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   🐳  docker create image=catthehacker/ubuntu:act-24.04 platform= entrypoint=["tail" "-f" "/dev/null"] cmd=[] network="host"
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   🐳  docker create image=catthehacker/ubuntu:act-24.04 platform= entrypoint=["tail" "-f" "/dev/null"] cmd=[] network="host"
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   🐳  docker create image=catthehacker/ubuntu:act-24.04 platform= entrypoint=["tail" "-f" "/dev/null"] cmd=[] network="host"
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   🐳  docker run image=catthehacker/ubuntu:act-24.04 platform= entrypoint=["tail" "-f" "/dev/null"] cmd=[] network="host"
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   🐳  docker run image=catthehacker/ubuntu:act-24.04 platform= entrypoint=["tail" "-f" "/dev/null"] cmd=[] network="host"
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   🐳  docker run image=catthehacker/ubuntu:act-24.04 platform= entrypoint=["tail" "-f" "/dev/null"] cmd=[] network="host"
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   🐳  docker run image=catthehacker/ubuntu:act-24.04 platform= entrypoint=["tail" "-f" "/dev/null"] cmd=[] network="host"
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   🐳  docker exec cmd=[node --no-warnings -e console.log(process.execPath)] user= workdir=
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   🐳  docker exec cmd=[node --no-warnings -e console.log(process.execPath)] user= workdir=
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   🐳  docker exec cmd=[node --no-warnings -e console.log(process.execPath)] user= workdir=
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   🐳  docker exec cmd=[node --no-warnings -e console.log(process.execPath)] user= workdir=
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   ✅  Success - Set up job
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   ✅  Success - Set up job
+[ci-cd/Build, scan de sécurité et publication des images-2                   ] 🧪  Matrix: map[service:worker]
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   ✅  Success - Set up job
+[ci-cd/Build, scan de sécurité et publication des images-3                   ] 🧪  Matrix: map[service:frontend]
+[ci-cd/Build, scan de sécurité et publication des images-2                   ] ⭐ Run Main actions/checkout@v4
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   ✅  Success - Set up job
+[ci-cd/Build, scan de sécurité et publication des images-3                   ] ⭐ Run Main actions/checkout@v4
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ] ⭐ Run Main actions/checkout@v4
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   🐳  docker cp src=/home/eliott/Hexagone/RNCP/BLOC3/pcb-inspect/. dst=/home/eliott/Hexagone/RNCP/BLOC3/pcb-inspect
+[ci-cd/Build, scan de sécurité et publication des images-1                   ] 🧪  Matrix: map[service:backend]
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   🐳  docker cp src=/home/eliott/Hexagone/RNCP/BLOC3/pcb-inspect/. dst=/home/eliott/Hexagone/RNCP/BLOC3/pcb-inspect
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   🐳  docker cp src=/home/eliott/Hexagone/RNCP/BLOC3/pcb-inspect/. dst=/home/eliott/Hexagone/RNCP/BLOC3/pcb-inspect
+[ci-cd/Build, scan de sécurité et publication des images-1                   ] ⭐ Run Main actions/checkout@v4
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   🐳  docker cp src=/home/eliott/Hexagone/RNCP/BLOC3/pcb-inspect/. dst=/home/eliott/Hexagone/RNCP/BLOC3/pcb-inspect
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   ✅  Success - Main actions/checkout@v4 [123.893155ms]
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   ✅  Success - Main actions/checkout@v4 [131.279496ms]
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   ✅  Success - Main actions/checkout@v4 [144.414318ms]
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   ✅  Success - Main actions/checkout@v4 [132.081615ms]
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ] ⭐ Run Main docker run --rm -v "$PWD:/src" "$TRIVY_IMAGE" config --severity HIGH,CRITICAL --exit-code 0 /src/k8s
+docker run --rm -v "$PWD:/src" "$TRIVY_IMAGE" config --severity HIGH,CRITICAL --exit-code 0 /src/infra/terraform/charts
+[ci-cd/Build, scan de sécurité et publication des images-2                   ] ⭐ Run Main Build de l'image
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/1] user= workdir=
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/2] user= workdir=
+[ci-cd/Build, scan de sécurité et publication des images-3                   ] ⭐ Run Main Build de l'image
+[ci-cd/Build, scan de sécurité et publication des images-1                   ] ⭐ Run Main Build de l'image
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/2] user= workdir=
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/2] user= workdir=
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | #0 building with "default" instance using docker driver
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | #1 [internal] load build definition from Dockerfile
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | #1 DONE 0.0s
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   | 2026-11-26T20:36:05Z	INFO	[misconfig] Misconfiguration scanning is enabled
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   | 2026-11-26T20:36:05Z	INFO	[checks-client] Need to update the checks bundle
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   | 2026-11-26T20:36:05Z	INFO	[checks-client] Downloading the checks bundle...
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | #0 building with "default" instance using docker driver
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | #1 [internal] load build definition from Dockerfile
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | #1 transferring dockerfile: 1.08kB done
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | #1 DONE 0.0s
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | #2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | #0 building with "default" instance using docker driver
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | #1 [internal] load build definition from Dockerfile
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | #1 transferring dockerfile: 748B done
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | #1 DONE 0.0s
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | #2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | #1 [internal] load build definition from Dockerfile
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | #1 transferring dockerfile: 1.24kB done
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | #1 DONE 0.0s
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | #2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | #2 DONE 0.6s
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | #2 DONE 0.6s
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | #2 DONE 0.6s
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | #3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | #3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | #3 CACHED
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | #4 [internal] load metadata for docker.io/library/python:3.14-slim
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | #3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | #3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | #3 CACHED
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | #4 [internal] load metadata for docker.io/library/python:3.14-slim
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | #3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | #3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | #3 CACHED
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | #4 [internal] load metadata for docker.io/library/node:22-alpine
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   | 234.57 KiB / 234.57 KiB [------------------------------------------------------] 100.00% ? p/s 100ms2026-11-26T20:36:06Z	INFO	Detected config files	num=8
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   | 
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   | Report Summary
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   | 
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   | ┌───────────────────────────┬────────────┬───────────────────┐
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   | │          Target           │    Type    │ Misconfigurations │
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   | ├───────────────────────────┼────────────┼───────────────────┤
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   | │ base/backend.yaml         │ kubernetes │         0         │
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   | ├───────────────────────────┼────────────┼───────────────────┤
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   | │ base/config.yaml          │ kubernetes │         0         │
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   | ├───────────────────────────┼────────────┼───────────────────┤
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   | │ base/frontend.yaml        │ kubernetes │         0         │
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   | ├───────────────────────────┼────────────┼───────────────────┤
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   | │ base/ingress.yaml         │ kubernetes │         0         │
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   | ├───────────────────────────┼────────────┼───────────────────┤
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   | │ base/jobs.yaml            │ kubernetes │         0         │
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   | ├───────────────────────────┼────────────┼───────────────────┤
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   | │ base/monitoring.yaml      │ kubernetes │         0         │
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   | ├───────────────────────────┼────────────┼───────────────────┤
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   | │ base/networkpolicies.yaml │ kubernetes │         0         │
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   | ├───────────────────────────┼────────────┼───────────────────┤
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   | │ base/worker.yaml          │ kubernetes │         0         │
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   | └───────────────────────────┴────────────┴───────────────────┘
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   | Legend:
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   | - '-': Not scanned
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   | - '0': Clean (no security findings detected)
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | #4 DONE 0.6s
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | #4 DONE 0.6s
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | #4 ...
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | #5 [internal] load metadata for docker.io/nginxinc/nginx-unprivileged:1.31-alpine
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | #5 DONE 0.6s
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   | 2026-11-26T20:36:07Z	INFO	[misconfig] Misconfiguration scanning is enabled
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   | 2026-11-26T20:36:07Z	INFO	[checks-client] Need to update the checks bundle
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   | 2026-11-26T20:36:07Z	INFO	[checks-client] Downloading the checks bundle...
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | #5 [internal] load .dockerignore
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | #5 transferring context: 171B done
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | #5 DONE 0.0s
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | #6 [build 1/4] FROM docker.io/library/python:3.14-slim@sha256:22eafb370920ad8b429e0aec3fff433e0669968519f5d60469d83729c138b28b
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | #6 resolve docker.io/library/python:3.14-slim@sha256:22eafb370920ad8b429e0aec3fff433e0669968519f5d60469d83729c138b28b 0.0s done
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | #6 DONE 0.0s
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | #7 [internal] load build context
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | #7 transferring context: 39.76kB done
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | #7 DONE 0.0s
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | #8 [build 2/4] WORKDIR /build
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | #8 CACHED
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | #9 [stage-1 6/7] COPY alembic ./alembic
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | #9 CACHED
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | #10 [build 4/4] RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | #10 CACHED
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | #11 [stage-1 4/7] WORKDIR /app
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | #11 CACHED
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | #12 [stage-1 5/7] COPY alembic.ini ./
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | #12 CACHED
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | #13 [stage-1 2/7] RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*  && python -m pip uninstall -y pip setuptools  && useradd --uid 10001 --no-create-home --shell /usr/sbin/nologin app
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | #13 CACHED
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | #14 [stage-1 3/7] COPY --from=build /install /usr/local
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | #14 CACHED
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | #15 [build 3/4] COPY requirements.txt .
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | #15 CACHED
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | #16 [stage-1 7/7] COPY app ./app
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | #16 CACHED
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | #17 exporting to image
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | #17 exporting layers done
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | #17 exporting manifest sha256:833ab06fc8322df03271605fb7630c2155080a0d79c4d792624e9573a4b6fe3a done
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | #17 exporting config sha256:fe9ea3ccb048a655e775a8fce4bc8ef88916915fbb46e553d003808e6235d5e8
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | #5 [internal] load .dockerignore
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | #5 transferring context: 171B done
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | #5 DONE 0.0s
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | #6 [build 1/4] FROM docker.io/library/python:3.14-slim@sha256:22eafb370920ad8b429e0aec3fff433e0669968519f5d60469d83729c138b28b
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | #6 resolve docker.io/library/python:3.14-slim@sha256:22eafb370920ad8b429e0aec3fff433e0669968519f5d60469d83729c138b28b 0.0s done
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | #6 DONE 0.0s
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | #7 [internal] load build context
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | #7 transferring context: 12.76kB done
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | #7 DONE 0.0s
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | #8 [stage-1 2/5] RUN apt-get update && apt-get upgrade -y  && apt-get install -y --no-install-recommends postgresql-client  && rm -rf /var/lib/apt/lists/*  && python -m pip uninstall -y pip setuptools  && useradd --uid 10001 --no-create-home --shell /usr/sbin/nologin app
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | #8 CACHED
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | #9 [build 4/4] RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | #9 CACHED
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | #10 [build 2/4] WORKDIR /build
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | #10 CACHED
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | #11 [build 3/4] COPY requirements.txt .
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | #11 CACHED
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | #12 [stage-1 4/5] WORKDIR /app
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | #12 CACHED
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | #13 [stage-1 3/5] COPY --from=build /install /usr/local
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | #13 CACHED
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | #14 [stage-1 5/5] COPY worker ./worker
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | #14 CACHED
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | #15 exporting to image
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | #15 exporting layers done
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | #15 exporting manifest sha256:22a82116d4560e969b5d7084c121f94dc681793dd8d5971720e2ba8a494a58e1 done
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | #15 exporting config sha256:692c8b3232c34c4ee19d1b23e3fc7cd58c1e1ad1cf43678639b98022589c64dd done
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | #15 exporting attestation manifest sha256:589019777619093341e052c48a251981debc8c62df2dc84fdedf5db63818b206 0.0s done
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | #15 exporting manifest list sha256:f25c22fdeb801fbed8fa1f002906f60ad0d2bd3d4767f20bfb24e4e0778b90d6 done
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | #15 naming to localhost:5001/pcb-inspect/worker:f05f7b7c2a8beab068a107b3a4988543845e0773
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | #4 [internal] load metadata for docker.io/library/node:22-alpine
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | #4 DONE 0.7s
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | #6 [internal] load .dockerignore
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | #6 transferring context: 125B done
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | #6 DONE 0.0s
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | #7 [internal] load build context
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | #7 DONE 0.0s
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | #8 [build 1/6] FROM docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | #8 resolve docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a 0.0s done
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | #15 naming to localhost:5001/pcb-inspect/worker:f05f7b7c2a8beab068a107b3a4988543845e0773 done
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | #15 unpacking to localhost:5001/pcb-inspect/worker:f05f7b7c2a8beab068a107b3a4988543845e0773 done
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | #15 DONE 0.1s
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   ✅  Success - Main Build de l'image [1.681521501s]
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | #17 exporting config sha256:fe9ea3ccb048a655e775a8fce4bc8ef88916915fbb46e553d003808e6235d5e8 done
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | #17 exporting attestation manifest sha256:eec70fcdfe20c8e039c1e448c279198b8740949ab901a4937b13dde99326152a done
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | #17 exporting manifest list sha256:ea349e86b4fc778eb37f794ac8006bb76768a0d736a449a1f9822d1d5271a8e8 done
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | #17 naming to localhost:5001/pcb-inspect/backend:f05f7b7c2a8beab068a107b3a4988543845e0773 done
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | #17 unpacking to localhost:5001/pcb-inspect/backend:f05f7b7c2a8beab068a107b3a4988543845e0773 0.0s done
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | #17 DONE 0.1s
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   ✅  Success - Main Build de l'image [1.669827245s]
+[ci-cd/Build, scan de sécurité et publication des images-2                   ] ⭐ Run Main Trivy — vulnérabilités (bloquant si HIGH/CRITICAL corrigeable)
+[ci-cd/Build, scan de sécurité et publication des images-1                   ] ⭐ Run Main Trivy — vulnérabilités (bloquant si HIGH/CRITICAL corrigeable)
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/3] user= workdir=
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/3] user= workdir=
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | #8 DONE 0.0s
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | #9 [stage-1 1/4] FROM docker.io/nginxinc/nginx-unprivileged:1.31-alpine@sha256:b5047b9b76845eac124358373c6852377c52e4b05834a47647e955dd91cb8f1e
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | #9 resolve docker.io/nginxinc/nginx-unprivileged:1.31-alpine@sha256:b5047b9b76845eac124358373c6852377c52e4b05834a47647e955dd91cb8f1e 0.0s done
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | #9 DONE 0.0s
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | #7 [internal] load build context
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | #7 transferring context: 111.14kB done
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | #7 DONE 0.0s
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | #10 [build 6/6] RUN npm run build
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | #10 CACHED
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | #11 [build 2/6] WORKDIR /build
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | #11 CACHED
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | #12 [build 3/6] COPY package.json package-lock.json ./
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | #12 CACHED
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | #13 [stage-1 2/4] RUN apk upgrade --no-cache
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | #13 CACHED
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | #14 [stage-1 3/4] COPY nginx.conf /etc/nginx/conf.d/default.conf
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | #14 CACHED
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | #15 [build 4/6] RUN npm ci --no-audit --no-fund
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | #15 CACHED
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | #16 [build 5/6] COPY . .
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | #16 CACHED
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | #17 [stage-1 4/4] COPY --from=build /build/dist /usr/share/nginx/html
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | #17 CACHED
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | #18 exporting to image
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | #18 exporting layers done
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | #18 exporting manifest sha256:c521ddec6612ac7afe2efdd22204ae8585c0c0e1746f5b52d181a5376710010c done
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | #18 exporting config sha256:4440eeb3657c333ac54889a59978f97e61de4cf64f7a052814311391777cb78c done
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | #18 exporting attestation manifest sha256:b7587fd58ff15dc8991647f802a86d148a33915f79e5bdf98d616e7a440c4a84 done
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | #18 exporting manifest list sha256:d1aba2776164e0d84b270e5dba52ab7b42578dab26cbdf2a9759e6ca8e4c2654 done
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | #18 naming to localhost:5001/pcb-inspect/frontend:f05f7b7c2a8beab068a107b3a4988543845e0773 done
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | #18 unpacking to localhost:5001/pcb-inspect/frontend:f05f7b7c2a8beab068a107b3a4988543845e0773 done
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | #18 DONE 0.0s
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   ✅  Success - Main Build de l'image [1.739753033s]
+[ci-cd/Build, scan de sécurité et publication des images-3                   ] ⭐ Run Main Trivy — vulnérabilités (bloquant si HIGH/CRITICAL corrigeable)
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/3] user= workdir=
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | 2026-11-26T20:36:07Z	INFO	[vulndb] Need to update DB
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | 2026-11-26T20:36:07Z	INFO	[vulndb] Downloading vulnerability DB...
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | 2026-11-26T20:36:07Z	INFO	[vulndb] Downloading artifact...	repo="mirror.gcr.io/aquasec/trivy-db:2"
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | 2026-11-26T20:36:07Z	INFO	[vulndb] Need to update DB
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | 2026-11-26T20:36:07Z	INFO	[vulndb] Downloading vulnerability DB...
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | 2026-11-26T20:36:07Z	INFO	[vulndb] Downloading artifact...	repo="mirror.gcr.io/aquasec/trivy-db:2"
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | 2026-11-26T20:36:07Z	INFO	[vulndb] Need to update DB
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | 2026-11-26T20:36:07Z	INFO	[vulndb] Downloading vulnerability DB...
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | 2026-11-26T20:36:07Z	INFO	[vulndb] Downloading artifact...	repo="mirror.gcr.io/aquasec/trivy-db:2"
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   | 234.57 KiB / 234.57 KiB [------------------------------------------------------] 100.00% ? p/s 100ms2026-11-26T20:36:08Z	WARN	[helm scanner] Skipping chart	file_path="pcb-data" err="parse chart: pcb-data/templates/secrets.yaml:37:37\n  executing \"pcb-data/templates/secrets.yaml\" at <$s.keys.backend.id>:\n    nil pointer evaluating interface {}.backend"
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   | 2026-11-26T20:36:08Z	ERROR	[kubernetes scanner] Failed to parse file	file_path="pcb-data/templates/postgres.yaml" err="unmarshal yaml: yaml: line 16: did not find expected node content"
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   | 2026-11-26T20:36:08Z	ERROR	[kubernetes scanner] Failed to parse file	file_path="pcb-data/templates/rabbitmq.yaml" err="unmarshal yaml: yaml: line 16: did not find expected node content"
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   | 2026-11-26T20:36:08Z	INFO	Detected config files	num=4
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   | 
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   | Report Summary
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   | 
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   | ┌─────────────────────────────────────────┬────────────┬───────────────────┐
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   | │                 Target                  │    Type    │ Misconfigurations │
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   | ├─────────────────────────────────────────┼────────────┼───────────────────┤
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   | │ pcb-data/templates/monitoring.yaml      │ kubernetes │         0         │
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   | ├─────────────────────────────────────────┼────────────┼───────────────────┤
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   | │ pcb-data/templates/networkpolicies.yaml │ kubernetes │         0         │
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   | ├─────────────────────────────────────────┼────────────┼───────────────────┤
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   | │ pcb-observability/templates/rules.yaml  │    helm    │         0         │
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   | ├─────────────────────────────────────────┼────────────┼───────────────────┤
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   | │ platform-extras/templates/issuers.yaml  │ kubernetes │         0         │
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   | └─────────────────────────────────────────┴────────────┴───────────────────┘
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   | Legend:
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   | - '-': Not scanned
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   | - '0': Clean (no security findings detected)
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   | 
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   ✅  Success - Main docker run --rm -v "$PWD:/src" "$TRIVY_IMAGE" config --severity HIGH,CRITICAL --exit-code 0 /src/k8s
+docker run --rm -v "$PWD:/src" "$TRIVY_IMAGE" config --severity HIGH,CRITICAL --exit-code 0 /src/infra/terraform/charts
+ [2.538768721s]
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ] ⭐ Run Complete job
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ] Cleaning up container for job Trivy — mauvaises configurations Kubernetes / Terraform (informatif)
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ]   ✅  Success - Complete job
+[ci-cd/Trivy — mauvaises configurations Kubernetes / Terraform (informatif)  ] 🏁  Job succeeded
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | 2026-11-26T20:36:12Z	INFO	[vulndb] Artifact successfully downloaded	repo="mirror.gcr.io/aquasec/trivy-db:2"
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | 2026-11-26T20:36:12Z	INFO	[vuln] Vulnerability scanning is enabled
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | 2026-11-26T20:36:13Z	WARN	Third-party SBOM may lead to inaccurate vulnerability detection
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | 2026-11-26T20:36:13Z	WARN	Recommend using Trivy to generate SBOMs
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | 2026-11-26T20:36:13Z	INFO	[python] Licenses acquired from one or more METADATA files may be subject to additional terms. Use `--debug` flag to see all affected packages.
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | 2026-11-26T20:36:13Z	INFO	Detected OS	family="debian" version="13.8"
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | 2026-11-26T20:36:13Z	INFO	[debian] Detecting vulnerabilities...	os_version="13" pkg_num=87
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | 2026-11-26T20:36:13Z	INFO	Number of language-specific files	num=1
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | 2026-11-26T20:36:13Z	INFO	[python-pkg] Detecting vulnerabilities...
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | 2026-11-26T20:36:13Z	WARN	Using severities from other vendors for some vulnerabilities. Read https://trivy.dev/docs/v0.76/guide/scanner/vulnerability#severity-selection for details.
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | 2026-11-26T20:36:13Z	INFO	[vulndb] Artifact successfully downloaded	repo="mirror.gcr.io/aquasec/trivy-db:2"
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | 2026-11-26T20:36:13Z	INFO	[vuln] Vulnerability scanning is enabled
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | Report Summary
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | ┌──────────────────────────────────────────────────────────────────────────────────┬────────────┬─────────────────┐
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | │                                      Target                                      │    Type    │ Vulnerabilities │
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | │ localhost:5001/pcb-inspect/backend:f05f7b7c2a8beab068a107b3a4988543845e0773      │   debian   │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | │ (debian 13.8)                                                                    │            │                 │
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | │ usr/local/lib/python3.14/site-packages/alembic-1.20.1.dist-info/METADATA         │ python-pkg │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | │ usr/local/lib/python3.14/site-packages/annotated_doc-0.0.7.dist-info/METADATA    │ python-pkg │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | │ usr/local/lib/python3.14/site-packages/annotated_types-0.8.0.dist-info/METADATA  │ python-pkg │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | │ usr/local/lib/python3.14/site-packages/anyio-4.16.0.dist-info/METADATA           │ python-pkg │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | │ usr/local/lib/python3.14/site-packages/argon2_cffi-25.1.0.dist-info/METADATA     │ python-pkg │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | │ usr/local/lib/python3.14/site-packages/argon2_cffi_bindings-26.2.0.dist-info/ME- │ python-pkg │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | │ TADATA                                                                           │            │                 │
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | │ usr/local/lib/python3.14/site-packages/boto3-1.44.12.dist-info/METADATA          │ python-pkg │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | │ usr/local/lib/python3.14/site-packages/botocore-1.44.12.dist-info/METADATA       │ python-pkg │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | │ usr/local/lib/python3.14/site-packages/cffi-2.1.1.dist-info/METADATA             │ python-pkg │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | │ usr/local/lib/python3.14/site-packages/click-8.5.1.dist-info/METADATA            │ python-pkg │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | │ usr/local/lib/python3.14/site-packages/dnspython-2.9.2.dist-info/METADATA        │ python-pkg │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | │ usr/local/lib/python3.14/site-packages/email_validator-2.4.0.dist-info/METADATA  │ python-pkg │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | │ usr/local/lib/python3.14/site-packages/fastapi-0.165.0.dist-info/METADATA        │ python-pkg │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | │ usr/local/lib/python3.14/site-packages/h11-0.16.0.dist-info/METADATA             │ python-pkg │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | │ usr/local/lib/python3.14/site-packages/idna-3.20.dist-info/METADATA              │ python-pkg │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | │ usr/local/lib/python3.14/site-packages/jmespath-1.1.0.dist-info/METADATA         │ python-pkg │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | │ usr/local/lib/python3.14/site-packages/mako-1.4.3.dist-info/METADATA             │ python-pkg │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | │ usr/local/lib/python3.14/site-packages/markupsafe-3.0.4.dist-info/METADATA       │ python-pkg │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | │ usr/local/lib/python3.14/site-packages/opentelemetry_api-1.45.2.dist-info/METAD- │ python-pkg │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | │ ATA                                                                              │            │                 │
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | │ usr/local/lib/python3.14/site-packages/pika-1.5.0.dist-info/METADATA             │ python-pkg │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | │ usr/local/lib/python3.14/site-packages/prometheus_client-0.26.0.dist-info/METAD- │ python-pkg │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | │ ATA                                                                              │            │                 │
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | │ usr/local/lib/python3.14/site-packages/prometheus_fastapi_instrumentator-8.1.0.- │ python-pkg │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | │ dist-info/METADATA                                                               │            │                 │
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | │ usr/local/lib/python3.14/site-packages/psycopg-3.3.9.dist-info/METADATA          │ python-pkg │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | │ usr/local/lib/python3.14/site-packages/psycopg_binary-3.3.9.dist-info/METADATA   │ python-pkg │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | │ usr/local/lib/python3.14/site-packages/pycparser-3.12.dist-info/METADATA         │ python-pkg │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | │ usr/local/lib/python3.14/site-packages/pydantic-2.14.4.dist-info/METADATA        │ python-pkg │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | │ usr/local/lib/python3.14/site-packages/pydantic_core-2.50.5.dist-info/METADATA   │ python-pkg │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | │ usr/local/lib/python3.14/site-packages/pydantic_settings-2.16.3.dist-info/METAD- │ python-pkg │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | │ ATA                                                                              │            │                 │
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | │ usr/local/lib/python3.14/site-packages/pyjwt-2.15.1.dist-info/METADATA           │ python-pkg │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | │ usr/local/lib/python3.14/site-packages/python_dateutil-2.9.0.post0.dist-info/ME- │ python-pkg │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | │ TADATA                                                                           │            │                 │
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | │ usr/local/lib/python3.14/site-packages/python_dotenv-1.2.4.dist-info/METADATA    │ python-pkg │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | │ usr/local/lib/python3.14/site-packages/python_multipart-0.0.34.dist-info/METADA- │ python-pkg │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | │ TA                                                                               │            │                 │
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | │ usr/local/lib/python3.14/site-packages/s3transfer-0.19.3.dist-info/METADATA      │ python-pkg │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | │ usr/local/lib/python3.14/site-packages/six-1.17.0.dist-info/METADATA             │ python-pkg │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | │ usr/local/lib/python3.14/site-packages/sqlalchemy-2.1.9.dist-info/METADATA       │ python-pkg │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | │ usr/local/lib/python3.14/site-packages/starlette-1.10.0.dist-info/METADATA       │ python-pkg │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | │ usr/local/lib/python3.14/site-packages/typing_extensions-4.16.0.dist-info/METAD- │ python-pkg │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | │ ATA                                                                              │            │                 │
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | │ usr/local/lib/python3.14/site-packages/typing_inspection-0.4.5.dist-info/METADA- │ python-pkg │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | │ TA                                                                               │            │                 │
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | │ usr/local/lib/python3.14/site-packages/urllib3-2.8.0.dist-info/METADATA          │ python-pkg │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | │ usr/local/lib/python3.14/site-packages/uvicorn-0.54.0.dist-info/METADATA         │ python-pkg │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | └──────────────────────────────────────────────────────────────────────────────────┴────────────┴─────────────────┘
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | Legend:
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | - '-': Not scanned
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | - '0': Clean (no security findings detected)
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   ✅  Success - Main Trivy — vulnérabilités (bloquant si HIGH/CRITICAL corrigeable) [6.903657869s]
+[ci-cd/Build, scan de sécurité et publication des images-1                   ] ⭐ Run Main Publication (tag = SHA du commit)
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/4] user= workdir=
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | The push refers to repository [localhost:5001/pcb-inspect/backend]
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | 80b9c2d0e69f: Pushed
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | 44136fa355b3: Pushed
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | d8ff2d157126: Pushed
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | 4289ee8df414: Pushed
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | 1918d69aa934: Pushed
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | 5dadd8bcbf52: Pushed
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | 05e8d32beae2: Pushed
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | 27192dfc1036: Pushed
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | b1f3efacada2: Pushed
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | 40748add9f4f: Pushed
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | 467901ee9937: Pushed
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | 8f34a519e608: Pushed
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | 2026-11-26T20:36:14Z	INFO	Detected OS	family="alpine" version="3.24.2"
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | 2026-11-26T20:36:14Z	INFO	[alpine] Detecting vulnerabilities...	os_version="3.24" repository="3.24" pkg_num=71
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | 2026-11-26T20:36:14Z	INFO	Number of language-specific files	num=0
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | Report Summary
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | ┌──────────────────────────────────────────────────────────────────────────────┬────────┬─────────────────┐
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | │                                    Target                                    │  Type  │ Vulnerabilities │
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | ├──────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | │ localhost:5001/pcb-inspect/frontend:f05f7b7c2a8beab068a107b3a4988543845e0773 │ alpine │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | │ (alpine 3.24.2)                                                              │        │                 │
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | └──────────────────────────────────────────────────────────────────────────────┴────────┴─────────────────┘
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | Legend:
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | - '-': Not scanned
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | - '0': Clean (no security findings detected)
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   | f05f7b7c2a8beab068a107b3a4988543845e0773: digest: sha256:ea349e86b4fc778eb37f794ac8006bb76768a0d736a449a1f9822d1d5271a8e8 size: 856
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   ✅  Success - Main Publication (tag = SHA du commit) [194.654668ms]
+[ci-cd/Build, scan de sécurité et publication des images-1                   ] ⭐ Run Complete job
+[ci-cd/Build, scan de sécurité et publication des images-1                   ] Cleaning up container for job Build, scan de sécurité et publication des images
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   ✅  Success - Main Trivy — vulnérabilités (bloquant si HIGH/CRITICAL corrigeable) [7.326201777s]
+[ci-cd/Build, scan de sécurité et publication des images-1                   ]   ✅  Success - Complete job
+[ci-cd/Build, scan de sécurité et publication des images-1                   ] 🏁  Job succeeded
+[ci-cd/Build, scan de sécurité et publication des images-3                   ] ⭐ Run Main Publication (tag = SHA du commit)
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/4] user= workdir=
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | 2026-11-26T20:36:14Z	INFO	[vulndb] Artifact successfully downloaded	repo="mirror.gcr.io/aquasec/trivy-db:2"
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | 2026-11-26T20:36:14Z	INFO	[vuln] Vulnerability scanning is enabled
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | The push refers to repository [localhost:5001/pcb-inspect/frontend]
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | cbf68df83368: Pushed
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | f71b5b9c136e: Pushed
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | 7be7663521d0: Pushed
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | 44136fa355b3: Pushed
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | e2de96513ba9: Pushed
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | 3c794113eaed: Pushed
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | 98f56d1336e8: Pushed
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | f0d04b8df509: Pushed
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | d7981fdc1147: Pushed
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | 07332018f47f: Pushed
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | d53e931b80bf: Pushed
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | be5591e0fb89: Pushed
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | 42fc578c1955: Pushed
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | ba11abd8fbe4: Pushed
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   | f05f7b7c2a8beab068a107b3a4988543845e0773: digest: sha256:d1aba2776164e0d84b270e5dba52ab7b42578dab26cbdf2a9759e6ca8e4c2654 size: 856
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   ✅  Success - Main Publication (tag = SHA du commit) [180.884049ms]
+[ci-cd/Build, scan de sécurité et publication des images-3                   ] ⭐ Run Complete job
+[ci-cd/Build, scan de sécurité et publication des images-3                   ] Cleaning up container for job Build, scan de sécurité et publication des images
+[ci-cd/Build, scan de sécurité et publication des images-3                   ]   ✅  Success - Complete job
+[ci-cd/Build, scan de sécurité et publication des images-3                   ] 🏁  Job succeeded
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | 2026-11-26T20:36:15Z	WARN	Third-party SBOM may lead to inaccurate vulnerability detection
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | 2026-11-26T20:36:15Z	WARN	Recommend using Trivy to generate SBOMs
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | 2026-11-26T20:36:16Z	INFO	[python] Licenses acquired from one or more METADATA files may be subject to additional terms. Use `--debug` flag to see all affected packages.
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | 2026-11-26T20:36:16Z	INFO	Detected OS	family="debian" version="13.8"
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | 2026-11-26T20:36:16Z	INFO	[debian] Detecting vulnerabilities...	os_version="13" pkg_num=105
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | 2026-11-26T20:36:16Z	INFO	Number of language-specific files	num=1
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | 2026-11-26T20:36:16Z	INFO	[python-pkg] Detecting vulnerabilities...
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | 2026-11-26T20:36:16Z	WARN	Using severities from other vendors for some vulnerabilities. Read https://trivy.dev/docs/v0.76/guide/scanner/vulnerability#severity-selection for details.
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | Report Summary
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | ┌──────────────────────────────────────────────────────────────────────────────────┬────────────┬─────────────────┐
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | │                                      Target                                      │    Type    │ Vulnerabilities │
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | │ localhost:5001/pcb-inspect/worker:f05f7b7c2a8beab068a107b3a4988543845e0773       │   debian   │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | │ (debian 13.8)                                                                    │            │                 │
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | │ usr/local/lib/python3.14/site-packages/boto3-1.44.12.dist-info/METADATA          │ python-pkg │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | │ usr/local/lib/python3.14/site-packages/botocore-1.44.12.dist-info/METADATA       │ python-pkg │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | │ usr/local/lib/python3.14/site-packages/charset_normalizer-3.5.3.dist-info/METAD- │ python-pkg │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | │ ATA                                                                              │            │                 │
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | │ usr/local/lib/python3.14/site-packages/jmespath-1.1.0.dist-info/METADATA         │ python-pkg │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | │ usr/local/lib/python3.14/site-packages/pika-1.5.0.dist-info/METADATA             │ python-pkg │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | │ usr/local/lib/python3.14/site-packages/pillow-13.0.0.dist-info/METADATA          │ python-pkg │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | │ usr/local/lib/python3.14/site-packages/prometheus_client-0.26.0.dist-info/METAD- │ python-pkg │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | │ ATA                                                                              │            │                 │
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | │ usr/local/lib/python3.14/site-packages/psycopg-3.3.9.dist-info/METADATA          │ python-pkg │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | │ usr/local/lib/python3.14/site-packages/psycopg_binary-3.3.9.dist-info/METADATA   │ python-pkg │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | │ usr/local/lib/python3.14/site-packages/python_dateutil-2.9.0.post0.dist-info/ME- │ python-pkg │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | │ TADATA                                                                           │            │                 │
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | │ usr/local/lib/python3.14/site-packages/reportlab-5.1.2.dist-info/METADATA        │ python-pkg │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | │ usr/local/lib/python3.14/site-packages/s3transfer-0.19.3.dist-info/METADATA      │ python-pkg │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | │ usr/local/lib/python3.14/site-packages/six-1.17.0.dist-info/METADATA             │ python-pkg │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | │ usr/local/lib/python3.14/site-packages/sqlalchemy-2.1.9.dist-info/METADATA       │ python-pkg │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | │ usr/local/lib/python3.14/site-packages/typing_extensions-4.16.0.dist-info/METAD- │ python-pkg │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | │ ATA                                                                              │            │                 │
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | ├──────────────────────────────────────────────────────────────────────────────────┼────────────┼─────────────────┤
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | │ usr/local/lib/python3.14/site-packages/urllib3-2.8.0.dist-info/METADATA          │ python-pkg │        0        │
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | └──────────────────────────────────────────────────────────────────────────────────┴────────────┴─────────────────┘
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | Legend:
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | - '-': Not scanned
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | - '0': Clean (no security findings detected)
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | 
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   ✅  Success - Main Trivy — vulnérabilités (bloquant si HIGH/CRITICAL corrigeable) [9.096765573s]
+[ci-cd/Build, scan de sécurité et publication des images-2                   ] ⭐ Run Main Publication (tag = SHA du commit)
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/4] user= workdir=
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | The push refers to repository [localhost:5001/pcb-inspect/worker]
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | 8f21ed43873b: Pushed
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | c0863e2873ce: Pushed
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | 80b9c2d0e69f: Mounted from pcb-inspect/backend
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | 40748add9f4f: Mounted from pcb-inspect/backend
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | 3532875da7cf: Pushed
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | 44136fa355b3: Mounted from pcb-inspect/frontend
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | 4289ee8df414: Mounted from pcb-inspect/backend
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | b736269ecd15: Pushed
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | ef46f685eda3: Pushed
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | d8ff2d157126: Mounted from pcb-inspect/backend
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   | f05f7b7c2a8beab068a107b3a4988543845e0773: digest: sha256:f25c22fdeb801fbed8fa1f002906f60ad0d2bd3d4767f20bfb24e4e0778b90d6 size: 856
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   ✅  Success - Main Publication (tag = SHA du commit) [186.734669ms]
+[ci-cd/Build, scan de sécurité et publication des images-2                   ] ⭐ Run Complete job
+[ci-cd/Build, scan de sécurité et publication des images-2                   ] Cleaning up container for job Build, scan de sécurité et publication des images
+[ci-cd/Build, scan de sécurité et publication des images-2                   ]   ✅  Success - Complete job
+[ci-cd/Build, scan de sécurité et publication des images-2                   ] 🏁  Job succeeded
+[ci-cd/Déploiement dev + test de bout en bout                                ] ⭐ Run Set up job
+[ci-cd/Déploiement dev + test de bout en bout                                ] 🚀  Start image=catthehacker/ubuntu:act-24.04
+[ci-cd/Déploiement dev + test de bout en bout                                ]   🐳  docker pull image=catthehacker/ubuntu:act-24.04 platform= username= forcePull=true
+[ci-cd/Déploiement dev + test de bout en bout                                ]   🐳  docker create image=catthehacker/ubuntu:act-24.04 platform= entrypoint=["tail" "-f" "/dev/null"] cmd=[] network="host"
+[ci-cd/Déploiement dev + test de bout en bout                                ]   🐳  docker run image=catthehacker/ubuntu:act-24.04 platform= entrypoint=["tail" "-f" "/dev/null"] cmd=[] network="host"
+[ci-cd/Déploiement dev + test de bout en bout                                ]   🐳  docker exec cmd=[node --no-warnings -e console.log(process.execPath)] user= workdir=
+[ci-cd/Déploiement dev + test de bout en bout                                ]   ✅  Success - Set up job
+[ci-cd/Déploiement dev + test de bout en bout                                ]   ☁  git clone 'https://github.com/azure/setup-kubectl' # ref=v4
+[ci-cd/Déploiement dev + test de bout en bout                                ] ⭐ Run Main actions/checkout@v4
+[ci-cd/Déploiement dev + test de bout en bout                                ]   🐳  docker cp src=/home/eliott/Hexagone/RNCP/BLOC3/pcb-inspect/. dst=/home/eliott/Hexagone/RNCP/BLOC3/pcb-inspect
+[ci-cd/Déploiement dev + test de bout en bout                                ]   ✅  Success - Main actions/checkout@v4 [109.950278ms]
+[ci-cd/Déploiement dev + test de bout en bout                                ] ⭐ Run Main azure/setup-kubectl@v4
+[ci-cd/Déploiement dev + test de bout en bout                                ]   🐳  docker cp src=/home/eliott/.cache/act/azure-setup-kubectl@v4/ dst=/var/run/act/actions/azure-setup-kubectl@v4/
+[ci-cd/Déploiement dev + test de bout en bout                                ]   🐳  docker exec cmd=[/opt/acttoolcache/node/24.22.3/x64/bin/node /var/run/act/actions/azure-setup-kubectl@v4/lib/index.js] user= workdir=
+[ci-cd/Déploiement dev + test de bout en bout                                ]   ✅  Success - Main azure/setup-kubectl@v4 [146.071622ms]
+[ci-cd/Déploiement dev + test de bout en bout                                ]   ⚙  ::set-output:: kubectl-path=/opt/hostedtoolcache/kubectl/1.37.3/x64/kubectl
+[ci-cd/Déploiement dev + test de bout en bout                                ]   ⚙  ::add-path:: /opt/hostedtoolcache/kubectl/1.37.3/x64
+[ci-cd/Déploiement dev + test de bout en bout                                ] ⭐ Run Main kubeconfig restreint (compte ci-deployer, namespace pcb-dev)
+[ci-cd/Déploiement dev + test de bout en bout                                ]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/2] user= workdir=
+[ci-cd/Déploiement dev + test de bout en bout                                ]   ✅  Success - Main kubeconfig restreint (compte ci-deployer, namespace pcb-dev) [56.820532ms]
+[ci-cd/Déploiement dev + test de bout en bout                                ]   ⚙  ::set-env:: KUBECONFIG=/tmp/kubeconfig
+[ci-cd/Déploiement dev + test de bout en bout                                ] ⭐ Run Main Déploiement (rolling update)
+[ci-cd/Déploiement dev + test de bout en bout                                ]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/3] user= workdir=
+[ci-cd/Déploiement dev + test de bout en bout                                ]   | ▶ Déploiement de f05f7b7c2a8beab068a107b3a4988543845e0773 dans pcb-dev
+[ci-cd/Déploiement dev + test de bout en bout                                ]   | serviceaccount/pcb-app created
+[ci-cd/Déploiement dev + test de bout en bout                                ]   | configmap/pcb-config created
+[ci-cd/Déploiement dev + test de bout en bout                                ]   | service/backend created
+[ci-cd/Déploiement dev + test de bout en bout                                ]   | service/frontend created
+[ci-cd/Déploiement dev + test de bout en bout                                ]   | service/worker-metrics created
+[ci-cd/Déploiement dev + test de bout en bout                                ]   | deployment.apps/backend created
+[ci-cd/Déploiement dev + test de bout en bout                                ]   | deployment.apps/frontend created
+[ci-cd/Déploiement dev + test de bout en bout                                ]   | deployment.apps/worker created
+[ci-cd/Déploiement dev + test de bout en bout                                ]   | cronjob.batch/postgres-backup created
+[ci-cd/Déploiement dev + test de bout en bout                                ]   | poddisruptionbudget.policy/backend created
+[ci-cd/Déploiement dev + test de bout en bout                                ]   | horizontalpodautoscaler.autoscaling/backend created
+[ci-cd/Déploiement dev + test de bout en bout                                ]   | job.batch/migrate created
+[ci-cd/Déploiement dev + test de bout en bout                                ]   | servicemonitor.monitoring.coreos.com/backend created
+[ci-cd/Déploiement dev + test de bout en bout                                ]   | servicemonitor.monitoring.coreos.com/worker created
+[ci-cd/Déploiement dev + test de bout en bout                                ]   | ingress.networking.k8s.io/pcb-inspect created
+[ci-cd/Déploiement dev + test de bout en bout                                ]   | networkpolicy.networking.k8s.io/backend-ingress created
+[ci-cd/Déploiement dev + test de bout en bout                                ]   | networkpolicy.networking.k8s.io/frontend-ingress created
+[ci-cd/Déploiement dev + test de bout en bout                                ]   | networkpolicy.networking.k8s.io/worker-metrics-ingress created
+[ci-cd/Déploiement dev + test de bout en bout                                ]   | ▶ Migrations du schéma
+[ci-cd/Déploiement dev + test de bout en bout                                ]   | job.batch/migrate condition met
+[ci-cd/Déploiement dev + test de bout en bout                                ]   | ▶ Rolling update
+[ci-cd/Déploiement dev + test de bout en bout                                ]   | Waiting for deployment "backend" rollout to finish: 0 of 1 updated replicas are available...
+[ci-cd/Déploiement dev + test de bout en bout                                ]   | deployment "backend" successfully rolled out
+[ci-cd/Déploiement dev + test de bout en bout                                ]   | deployment "worker" successfully rolled out
+[ci-cd/Déploiement dev + test de bout en bout                                ]   | deployment "frontend" successfully rolled out
+[ci-cd/Déploiement dev + test de bout en bout                                ]   | ✔ f05f7b7c2a8beab068a107b3a4988543845e0773 déployé dans pcb-dev
+[ci-cd/Déploiement dev + test de bout en bout                                ]   ✅  Success - Main Déploiement (rolling update) [8.021645676s]
+[ci-cd/Déploiement dev + test de bout en bout                                ] ⭐ Run Main Test de bout en bout
+[ci-cd/Déploiement dev + test de bout en bout                                ]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/4] user= workdir=
+[ci-cd/Déploiement dev + test de bout en bout                                ]   | Test de bout en bout sur https://dev.pcb.localhost
+[ci-cd/Déploiement dev + test de bout en bout                                ]   |   ✔ connexion administrateur
+[ci-cd/Déploiement dev + test de bout en bout                                ]   |   ✔ comptes opérateur et expert disponibles
+[ci-cd/Déploiement dev + test de bout en bout                                ]   |   ✔ lot OF-20261126-203626 créé (id 1)
+[ci-cd/Déploiement dev + test de bout en bout                                ]   |   ✔ 6 photos téléversées (stockage objet)
+[ci-cd/Déploiement dev + test de bout en bout                                ]   |   ✔ miniatures générées par le worker (traitement asynchrone)
+[ci-cd/Déploiement dev + test de bout en bout                                ]   |   ✔ décisions OK/KO de l'expert enregistrées
+[ci-cd/Déploiement dev + test de bout en bout                                ]   |   ✔ rapport PDF généré par le worker et téléchargé (2620 octets)
+[ci-cd/Déploiement dev + test de bout en bout                                ]   |   ✔ contrôle d'accès : un opérateur ne peut pas valider (403)
+[ci-cd/Déploiement dev + test de bout en bout                                ]   | Parcours complet validé.
+[ci-cd/Déploiement dev + test de bout en bout                                ]   ✅  Success - Main Test de bout en bout [2.480775255s]
+[ci-cd/Déploiement dev + test de bout en bout                                ] ⭐ Run Complete job
+[ci-cd/Déploiement dev + test de bout en bout                                ] Cleaning up container for job Déploiement dev + test de bout en bout
+[ci-cd/Déploiement dev + test de bout en bout                                ]   ✅  Success - Complete job
+[ci-cd/Déploiement dev + test de bout en bout                                ] 🏁  Job succeeded
+[ci-cd/Déploiement prod                                                      ] ⭐ Run Set up job
+[ci-cd/Déploiement prod                                                      ] 🚀  Start image=catthehacker/ubuntu:act-24.04
+[ci-cd/Déploiement prod                                                      ]   🐳  docker pull image=catthehacker/ubuntu:act-24.04 platform= username= forcePull=true
+[ci-cd/Déploiement prod                                                      ]   🐳  docker create image=catthehacker/ubuntu:act-24.04 platform= entrypoint=["tail" "-f" "/dev/null"] cmd=[] network="host"
+[ci-cd/Déploiement prod                                                      ]   🐳  docker run image=catthehacker/ubuntu:act-24.04 platform= entrypoint=["tail" "-f" "/dev/null"] cmd=[] network="host"
+[ci-cd/Déploiement prod                                                      ]   🐳  docker exec cmd=[node --no-warnings -e console.log(process.execPath)] user= workdir=
+[ci-cd/Déploiement prod                                                      ]   ✅  Success - Set up job
+[ci-cd/Déploiement prod                                                      ]   ☁  git clone 'https://github.com/azure/setup-kubectl' # ref=v4
+[ci-cd/Déploiement prod                                                      ] ⭐ Run Main actions/checkout@v4
+[ci-cd/Déploiement prod                                                      ]   🐳  docker cp src=/home/eliott/Hexagone/RNCP/BLOC3/pcb-inspect/. dst=/home/eliott/Hexagone/RNCP/BLOC3/pcb-inspect
+[ci-cd/Déploiement prod                                                      ]   ✅  Success - Main actions/checkout@v4 [101.251536ms]
+[ci-cd/Déploiement prod                                                      ] ⭐ Run Main azure/setup-kubectl@v4
+[ci-cd/Déploiement prod                                                      ]   🐳  docker cp src=/home/eliott/.cache/act/azure-setup-kubectl@v4/ dst=/var/run/act/actions/azure-setup-kubectl@v4/
+[ci-cd/Déploiement prod                                                      ]   🐳  docker exec cmd=[/opt/acttoolcache/node/24.22.3/x64/bin/node /var/run/act/actions/azure-setup-kubectl@v4/lib/index.js] user= workdir=
+[ci-cd/Déploiement prod                                                      ]   ✅  Success - Main azure/setup-kubectl@v4 [137.546409ms]
+[ci-cd/Déploiement prod                                                      ]   ⚙  ::set-output:: kubectl-path=/opt/hostedtoolcache/kubectl/1.37.3/x64/kubectl
+[ci-cd/Déploiement prod                                                      ]   ⚙  ::add-path:: /opt/hostedtoolcache/kubectl/1.37.3/x64
+[ci-cd/Déploiement prod                                                      ] ⭐ Run Main kubeconfig restreint (compte ci-deployer, namespace pcb-prod)
+[ci-cd/Déploiement prod                                                      ]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/2] user= workdir=
+[ci-cd/Déploiement prod                                                      ]   ✅  Success - Main kubeconfig restreint (compte ci-deployer, namespace pcb-prod) [54.222058ms]
+[ci-cd/Déploiement prod                                                      ]   ⚙  ::set-env:: KUBECONFIG=/tmp/kubeconfig
+[ci-cd/Déploiement prod                                                      ] ⭐ Run Main Déploiement (rolling update)
+[ci-cd/Déploiement prod                                                      ]   🐳  docker exec cmd=[bash -e /var/run/act/workflow/3] user= workdir=
+[ci-cd/Déploiement prod                                                      ]   | ▶ Déploiement de f05f7b7c2a8beab068a107b3a4988543845e0773 dans pcb-prod
+[ci-cd/Déploiement prod                                                      ]   | serviceaccount/pcb-app created
+[ci-cd/Déploiement prod                                                      ]   | configmap/pcb-config created
+[ci-cd/Déploiement prod                                                      ]   | service/backend created
+[ci-cd/Déploiement prod                                                      ]   | service/frontend created
+[ci-cd/Déploiement prod                                                      ]   | service/worker-metrics created
+[ci-cd/Déploiement prod                                                      ]   | deployment.apps/backend created
+[ci-cd/Déploiement prod                                                      ]   | deployment.apps/frontend created
+[ci-cd/Déploiement prod                                                      ]   | deployment.apps/worker created
+[ci-cd/Déploiement prod                                                      ]   | cronjob.batch/postgres-backup created
+[ci-cd/Déploiement prod                                                      ]   | poddisruptionbudget.policy/backend created
+[ci-cd/Déploiement prod                                                      ]   | horizontalpodautoscaler.autoscaling/backend created
+[ci-cd/Déploiement prod                                                      ]   | job.batch/migrate created
+[ci-cd/Déploiement prod                                                      ]   | servicemonitor.monitoring.coreos.com/backend created
+[ci-cd/Déploiement prod                                                      ]   | servicemonitor.monitoring.coreos.com/worker created
+[ci-cd/Déploiement prod                                                      ]   | ingress.networking.k8s.io/pcb-inspect created
+[ci-cd/Déploiement prod                                                      ]   | networkpolicy.networking.k8s.io/backend-ingress created
+[ci-cd/Déploiement prod                                                      ]   | networkpolicy.networking.k8s.io/frontend-ingress created
+[ci-cd/Déploiement prod                                                      ]   | networkpolicy.networking.k8s.io/worker-metrics-ingress created
+[ci-cd/Déploiement prod                                                      ]   | ▶ Migrations du schéma
+[ci-cd/Déploiement prod                                                      ]   | job.batch/migrate condition met
+[ci-cd/Déploiement prod                                                      ]   | ▶ Rolling update
+[ci-cd/Déploiement prod                                                      ]   | Waiting for deployment "backend" rollout to finish: 0 of 2 updated replicas are available...
+[ci-cd/Déploiement prod                                                      ]   | Waiting for deployment "backend" rollout to finish: 1 of 2 updated replicas are available...
+[ci-cd/Déploiement prod                                                      ]   | deployment "backend" successfully rolled out
+[ci-cd/Déploiement prod                                                      ]   | deployment "worker" successfully rolled out
+[ci-cd/Déploiement prod                                                      ]   | deployment "frontend" successfully rolled out
+[ci-cd/Déploiement prod                                                      ]   | ✔ f05f7b7c2a8beab068a107b3a4988543845e0773 déployé dans pcb-prod
+[ci-cd/Déploiement prod                                                      ]   ✅  Success - Main Déploiement (rolling update) [6.615639984s]
+[ci-cd/Déploiement prod                                                      ] ⭐ Run Complete job
+[ci-cd/Déploiement prod                                                      ] Cleaning up container for job Déploiement prod
+[ci-cd/Déploiement prod                                                      ]   ✅  Success - Complete job
+[ci-cd/Déploiement prod                                                      ] 🏁  Job succeeded

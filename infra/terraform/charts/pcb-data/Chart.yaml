@@ -1,0 +1,4 @@
+apiVersion: v2
+name: pcb-data
+description: Couche données d'un environnement PCB Inspect (PostgreSQL, RabbitMQ, Garage S3) + sécurité du namespace
+version: 1.2.0
